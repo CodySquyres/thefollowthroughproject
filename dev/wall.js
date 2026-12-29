@@ -52,8 +52,10 @@
 
   const fill = (el, note, tag) => {
     const text = document.createElement(tag), from = document.createElement('small');
-    text.textContent = note.message;
-    from.textContent = note.name || 'Anonymous';
+    const words = document.createElement('span'), name = document.createElement('span');
+    words.textContent = note.message;
+    name.textContent = note.name || 'Anonymous';
+    text.append(words); from.append(name);
     const handle = instagram(note.instagram);
     if (handle) {
       const link = document.createElement('a');
