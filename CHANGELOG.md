@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.56
+- The menu has the Instagram, TikTok and Facebook icons under the Request an invite button.
+
 ## v0.55
 - The footer icons go to the Instagram, TikTok and Facebook pages, in a new tab.
 - The name in Home's header fades in and out more slowly and smoothly.

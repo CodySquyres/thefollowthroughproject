@@ -16,7 +16,7 @@ KEEP = {'.git', '.gitignore', 'dev', 'test', 'dist', 'backend', 'tools', '_heade
 # Dev shows its version at the bottom of each page. Tester and live only carry it as a comment in the page source.
 VER = re.compile(r'(?:<p class="ver">Dev|<!-- version) v(\d+\.\d\d)(?:</p>| -->)')
 # Everything the landing page and the invite use from the main folder.
-LANDING = ['landing.css', 'landing.js', 'site.css', 'signup.css', 'signup.js', 'slides.js', 'countdown.js', 'footer.js', 'first-meeting.ics', 'logo-light-text.png', 'seal-phoenix.png',
+LANDING = ['landing.css', 'landing.js', 'site.css', 'signup.css', 'signup.js', 'slides.js', 'countdown.js', 'social.js', 'first-meeting.ics', 'logo-light-text.png', 'seal-phoenix.png',
            'phoenix-mark.png', 'desk.jpg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png']
 NOINDEX = '<meta name="robots" content="noindex">\n'
 
