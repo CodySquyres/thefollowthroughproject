@@ -226,11 +226,12 @@
     try {
       const answer = await (await fetch(SHEET_URL + '?messages=1')).json();
       if (!answer.ok) throw new Error('not loaded');
-      notes = answer.messages;
+      notes = TESTING ? [...answer.messages, ...SAMPLES] : answer.messages; // test notes never show on the live site
       status.textContent = notes.length ? 'Drag around, pinch to zoom, tap to open.' : 'No notes yet. Leave the first one.';
       layout();
     } catch {
       status.textContent = "The notes didn't load. Please refresh the page.";
+      if (TESTING) { notes = SAMPLES; layout(); }
     }
   };
   load();

@@ -1,9 +1,10 @@
-// Paste the Google Apps Script web app link here (it ends in /exec). See backend/signup-sheet.gs.
+// The Google Apps Script web app link (it ends in /exec). Every build with this link saves to the same Sheet. See backend/signup-sheet.gs.
 // While empty: on the live site the forms stay closed; on /dev/ and /test/ they open as a preview that saves nothing.
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzLxj5KGdyL7hh15EvKFkiq4YOyVTNK0h_6wvvr9Nsmb7eBuYRUA29T9g234EOVuHwErg/exec";
 
 const SITE = new URL('.', document.currentScript.src);
-const PREVIEW = !SHEET_URL && /\/(dev|test)\/$/.test(SITE.pathname);
+const TESTING = /\/(dev|test)\/$/.test(SITE.pathname);
+const PREVIEW = !SHEET_URL && TESTING;
 
 // A full-screen form that asks one question per slide. Returns a function that opens it.
 function slideForm({ label, type, questions, thanks, after }) {
