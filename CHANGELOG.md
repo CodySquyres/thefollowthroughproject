@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.69
+- The countdown says the first meeting is a video call on Discord, under the date.
+
 ## v0.68
 - Removed the bright spot at the top of Cody's photo.
 
