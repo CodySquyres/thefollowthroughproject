@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.37
+- Home: removed the "For anyone working toward something" line.
+
 ## v0.36
 - New tagline on the landing page, Home and the footer: "An accountability group of people who want to see each other win."
 
