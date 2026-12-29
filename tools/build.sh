@@ -16,6 +16,11 @@ python3 - <<'PY'
 import base64, hashlib, pathlib, re, sys
 allowed = pathlib.Path('_headers').read_text()
 for page in pathlib.Path('dist').rglob('*.html'):
+    # Every file and page a page points to must be in the build too.
+    for link in re.findall(r'(?:src|href)="([^"#?]+)', page.read_text()):
+        target = page.parent / link
+        if ':' not in link and not (target / 'index.html' if link.endswith('/') else target).is_file():
+            sys.exit(f'{page}: {link} is missing')
     for code in re.findall(r'<script>(.*?)</script>', page.read_text(), re.S):
         digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
         if digest not in allowed:

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Follow Through Project</title>
+<meta name="description" content="A group of people who want to see each other win.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../landing.css">
+</head>
+<body class="landing">
+<main>
+  <h1><img src="../logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></h1>
+  <p class="tag">A group of people who want to see each other win.</p>
+
+  <section class="count" id="countdown">
+    <h2 id="countTitle">First Meeting</h2>
+    <div class="clock" id="clock" role="timer" hidden>
+      <div><b></b><small>Days</small></div>
+      <div><b></b><small>Hours</small></div>
+      <div><b></b><small>Minutes</small></div>
+      <div><b></b><small>Seconds</small></div>
+    </div>
+    <p>Monday, Jan 25, 7 PM Pacific<span id="yourTime"></span></p>
+    <details class="cal" id="cal">
+      <summary>Add to my calendar</summary>
+      <div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Follow%20Through%20Project%3A%20First%20Meeting&amp;dates=20270126T030000Z/20270126T040000Z" target="_blank" rel="noopener">Google Calendar</a>
+        <a href="../first-meeting.ics">Apple or Outlook</a>
+      </div>
+    </details>
+  </section>
+
+  <section class="ask" id="ask">
+    <h2>Request an invite</h2>
+    <form id="invite" novalidate>
+      <label for="name">First name</label>
+      <input id="name" name="name" type="text" maxlength="80" autocomplete="given-name" aria-describedby="error">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="error">
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn">Request your invite</button>
+    </form>
+  </section>
+</main>
+<p class="ver">Dev v0.34</p>
+
+<script src="../countdown.js"></script>
+<script src="../slides.js"></script>
+<script src="../landing.js"></script>
+</body>
+</html>
