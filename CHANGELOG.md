@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.35
+- Menu: the links line up on the right, and the phoenix in the corner is hidden while it's open.
+
 ## v0.34
 - New one-page landing site at `/dev/landing/`: logo, tagline, countdown and invite form. "Push to live" now puts this page on live; the full site stays on dev and tester.
 

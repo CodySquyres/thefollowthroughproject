@@ -113,12 +113,11 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 @keyframes flap{from{clip-path:polygon(0 0,100% 0,100% 0,50% 0,0 0)}}
 .menu::before{content:"";position:fixed;right:-6vw;bottom:-4vh;width:min(80vw,520px);height:min(80vh,720px);background:url(seal-phoenix.png) center/contain no-repeat;opacity:.1;pointer-events:none}
 .menu .wrap{position:relative}
-.menu-top{display:flex;align-items:center;justify-content:space-between;height:54px}
-.menu-top img{height:36px;width:auto;display:block}
+.menu-top{display:flex;align-items:center;justify-content:flex-end;height:54px}
 .menu .menu-btn i{width:28px}
 .menu .menu-btn i:nth-child(1){transform:translateY(5px) rotate(45deg)}
 .menu .menu-btn i:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
-.menu ul{list-style:none;margin:0;padding:clamp(20px,6vh,64px) 0 40px}
+.menu ul{text-align:right;list-style:none;margin:0;padding:clamp(20px,6vh,64px) 0 40px}
 .menu li{animation:drop .5s .18s ease backwards}
 .menu li:nth-child(2){animation-delay:.24s}.menu li:nth-child(3){animation-delay:.3s}.menu li:nth-child(4){animation-delay:.36s}.menu li:nth-child(5){animation-delay:.42s}.menu li:nth-child(6){animation-delay:.48s}.menu li:nth-child(7){animation-delay:.54s}
 @keyframes drop{from{opacity:0;transform:translateY(-18px)}}
