@@ -49,7 +49,6 @@ section.band{padding:72px 0}
 .me{display:grid;gap:26px;align-items:center}
 .me .lead{margin:14px 0}
 .photo{display:grid;place-items:center;width:min(100%,260px);aspect-ratio:1;padding:20px;border:2px dashed rgba(232,219,192,.5);border-radius:16px;color:var(--soft);text-align:center}
-.todo{padding:12px 16px;border:2px dashed rgba(232,219,192,.5);border-radius:12px;color:var(--soft)}
 @media(min-width:700px){.me{grid-template-columns:260px 1fr;gap:44px}}
 .brown{background:url(paper.png),linear-gradient(180deg,var(--brown),#1d140d)}
 .lead{font-size:clamp(19px,4vw,23px);line-height:1.45;max-width:760px;margin:20px 0}

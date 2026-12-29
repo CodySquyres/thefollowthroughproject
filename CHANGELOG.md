@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.24
+- Home: a line from Cody about serving replaces the placeholder text.
+
 ## v0.23
 - Home: removed the notes section and the Phoenix Process line.
 - Resources cover: just the word, over a faint phoenix.
