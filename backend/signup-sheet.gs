@@ -3,6 +3,7 @@
  * Paste into the Sheet's Extensions > Apps Script, then deploy as a web app
  * (Execute as: Me, Who has access: Anyone).
  *
+ * Only the fields named below are read. Anything else sent to it is ignored.
  * A wall message shows on the site only after its Approved box is ticked.
  *
  * @OnlyCurrentDoc
@@ -23,11 +24,13 @@ function doPost(e) {
       const sheet = open(MESSAGES);
       sheet.appendRow([new Date(), asText(message), asText(name)]);
       sheet.getRange(sheet.getLastRow(), 4).insertCheckboxes();
-    } else {
+    } else if (!p.type || p.type === 'signup') {
       const email = clean(p.email, 254);
       if (!name || !/^[^\s@]+@[^\s@]+$/.test(email)) return reply({ ok: false });
       lock.waitLock(10000);
       open(SIGNUPS).appendRow([new Date(), asText(name), asText(email), asText(clean(p.goal, 300))]);
+    } else {
+      return reply({ ok: false });
     }
     SpreadsheetApp.flush();
     return reply({ ok: true });

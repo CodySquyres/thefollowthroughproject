@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEV, TEST = ROOT / 'dev', ROOT / 'test'
-KEEP = {'.git', 'dev', 'test', 'backend', 'tools', 'CNAME', 'CHANGELOG.md', 'CLAUDE.md', '.gitignore'}
+KEEP = {'.git', '.gitignore', 'dev', 'test', 'dist', 'backend', 'tools', '_headers', 'CNAME', 'CHANGELOG.md', 'CLAUDE.md'}
 VER = re.compile(r'class="ver">(\w+) v(\d+\.\d\d)<')
 NOINDEX = '<meta name="robots" content="noindex">\n'
 
