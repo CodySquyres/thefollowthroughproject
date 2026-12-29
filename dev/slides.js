@@ -16,7 +16,7 @@ function slideForm({ label, type, questions, thanks, after }) {
     const id = `su-${type}-${q.name}`;
     const input = q.long
       ? `<textarea id="${id}" name="${q.name}" maxlength="${q.max}"></textarea><p class="su-count" aria-hidden="true"></p>`
-      : `<input id="${id}" name="${q.name}" type="${q.email ? 'email' : 'text'}" maxlength="${q.max}" autocomplete="${q.fill || 'off'}" enterkeyhint="${i === last - 1 ? 'send' : 'next'}">`;
+      : `<input id="${id}" name="${q.name}" type="${q.email ? 'email' : 'text'}" maxlength="${q.max}" autocomplete="${q.fill || 'off'}"${q.tidy ? ' autocapitalize="none" autocorrect="off" spellcheck="false"' : ''} enterkeyhint="${i === last - 1 ? 'send' : 'next'}">`;
     return `
       <form class="su-slide" novalidate><div class="su-in">
         <label class="su-q" for="${id}">${q.ask}${q.missing ? '' : '<small>Optional</small>'}</label>
@@ -61,12 +61,13 @@ function slideForm({ label, type, questions, thanks, after }) {
     (fields[i] || title).focus({ preventScroll: true });
   };
   const problem = i => {
-    const { missing } = questions[i];
+    const { missing, tidy, wrong } = questions[i];
+    if (tidy && fields[i].value.trim() && !tidy(fields[i].value)) return wrong;
     return missing && (!fields[i].value.trim() || !fields[i].validity.valid) ? missing : '';
   };
   const send = async () => {
     const button = forms[last - 1].querySelector('.su-btn'), error = forms[last - 1].querySelector('.su-err');
-    const answers = Object.fromEntries(fields.map(f => [f.name, f.value.trim()]));
+    const answers = Object.fromEntries(fields.map((f, i) => [f.name, questions[i].tidy ? questions[i].tidy(f.value) : f.value.trim()]));
     sending = true; button.disabled = true; button.textContent = 'Sending';
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
     try {

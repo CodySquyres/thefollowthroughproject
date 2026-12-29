@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.29
+- Encouragement: people can add their Instagram to a note, shown as a small icon by their name.
+- Google script: saves the Instagram name and emails the owner about each new entry (needs pasting and redeploying).
+
 ## v0.28
 - New From Cody text on Home and About.
 

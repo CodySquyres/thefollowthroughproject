@@ -31,7 +31,7 @@
     ["The first mile is the longest one. You've got this.", "Joy"],
     ["Drink some water. Then go do the thing.", "Olive"],
     ["Finish it badly. You can fix it later.", "Ben"]
-  ].map(([message, name]) => ({ message, name }));
+  ].map(([message, name], i) => ({ message, name, instagram: i % 6 ? '' : 'instagram' })); // Instagram's own account, to try the icon
   const PAPERS = ['#fdfcf9', '#e8dbc0', '#f1ede6', '#d9c3a0', '#6c4b34'];
 
   const wall = document.getElementById('wall');
@@ -41,14 +41,31 @@
   const leave = document.getElementById('leave');
   let notes = [];
 
+  // Takes an Instagram name or profile link and gives back only the name, or nothing if it isn't one.
+  // The same check is in backend/signup-sheet.gs.
+  const instagram = value => {
+    const text = String(value || '').trim();
+    const found = text.match(/^(?:(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/)?@?([a-z0-9_.]{1,30})\/?(?:[?#].*)?$/i);
+    const name = found ? found[1].toLowerCase() : '';
+    return /^\.|\.$|\.\.|^(www\.|m\.)?instagram\.com$|^(p|reel|reels|stories|explore|accounts|direct)$/.test(name) ? '' : name;
+  };
+
   const fill = (el, note, tag) => {
-    el.textContent = '';
-    const text = document.createElement(tag);
+    const text = document.createElement(tag), from = document.createElement('small');
     text.textContent = note.message;
-    el.append(text);
-    const from = document.createElement('small');
     from.textContent = note.name || 'Anonymous';
-    el.append(from);
+    const handle = instagram(note.instagram);
+    if (handle) {
+      const link = document.createElement('a');
+      link.className = 'ig';
+      link.href = `https://www.instagram.com/${handle}/`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${note.name || 'Anonymous'} on Instagram, opens in a new tab`);
+      link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.4" cy="6.6" r=".7"/></svg>';
+      from.append('\u00a0', link);
+    }
+    el.replaceChildren(text, from);
   };
   const paper = (el, i) => {
     const c = PAPERS[(i * 7 + (i >> 2)) % PAPERS.length];
@@ -191,8 +208,9 @@
   wall.addEventListener('focusin', e => {
     wall.scrollTo(0, 0);
     if (e.target === wall || !e.target.matches(':focus-visible')) return;
-    x = wall.clientWidth / 2 - (e.target.offsetLeft + e.target.offsetWidth / 2) * zoom;
-    y = wall.clientHeight / 2 - (e.target.offsetTop + e.target.offsetHeight / 2) * zoom;
+    const slip = e.target.closest('.slip');
+    x = wall.clientWidth / 2 - (slip.offsetLeft + slip.offsetWidth / 2) * zoom;
+    y = wall.clientHeight / 2 - (slip.offsetTop + slip.offsetHeight / 2) * zoom;
     draw();
   });
 
@@ -209,15 +227,15 @@
     plane.style.width = cols * cw + edge * 2 + 'px';
     plane.style.height = rows * ch + edge * 2 + 'px';
     plane.replaceChildren(...notes.map((note, i) => {
-      const slip = document.createElement('button');
+      const slip = document.createElement('div');
       slip.className = 'slip';
       slip.style.setProperty('--w', w + 'px');
       slip.style.setProperty('--r', wobble(i, 1) * 4 + 'deg');
       slip.style.left = edge + cells[i][0] * cw + 22 + wobble(i, 2) * 14 + 'px';
       slip.style.top = edge + cells[i][1] * ch + 10 + wobble(i, 3) * 12 + 'px';
       paper(slip, i);
-      fill(slip, note, 'span');
-      slip.addEventListener('click', () => show(i));
+      fill(slip, note, 'button');
+      slip.firstChild.addEventListener('click', () => show(i));
       return slip;
     }));
     zoom = 1;
@@ -256,7 +274,8 @@
       type: 'message',
       questions: [
         { name: 'message', ask: "What would you say to someone who's trying?", max: 280, long: true, missing: 'Please write a note first.' },
-        { name: 'name', ask: "What's your first name?", max: 80, fill: 'given-name' }
+        { name: 'name', ask: "What's your first name?", max: 80, fill: 'given-name' },
+        { name: 'instagram', ask: 'Want your Instagram on your note?', max: 200, tidy: instagram, wrong: 'Please use your Instagram name or the link to your profile.' }
       ],
       thanks: () => 'Thank you',
       after: "Someone needed that. Your note will appear once it's reviewed."
