@@ -38,7 +38,7 @@
         ${slide('email', "What's your email?", 'type="email" autocomplete="email" maxlength="254" enterkeyhint="next"', 'Next', true)}
         ${slide('goal', "What's one thing you want to follow through on?<small>Optional</small>", 'type="text" autocomplete="off" maxlength="300" enterkeyhint="send"', 'Send', true)}
         <div class="su-slide su-done"><div class="su-in">
-          <img src="/seal-phoenix.png" alt="">
+          <img src="${new URL('seal-phoenix.png', document.currentScript.src)}" alt="">
           <h2 class="su-q" tabindex="-1"></h2>
           <p>Your request is in. Keep an eye on your email.</p>
           <button type="button" class="su-btn">Done</button>
@@ -103,15 +103,15 @@
     const shut = () => box.close();
     box.querySelector('.su-x').addEventListener('click', shut);
     box.querySelector('.su-done .su-btn').addEventListener('click', shut);
+    box.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
 
     buttons.forEach(b => b.addEventListener('click', e => {
       e.preventDefault();
       if (at === 3) slides.slice(0, 3).forEach(s => s.reset());
       slides.slice(0, 3).forEach(s => { s.querySelector('.su-err').textContent = ''; });
+      document.documentElement.style.overflow = 'hidden';
       box.showModal();
       if (!sending) go(at === 3 ? 0 : at);
     }));
-    // The Request an invite page opens the form right away.
-    document.querySelector('[data-open]')?.click();
   }
 }

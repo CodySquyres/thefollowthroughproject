@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Follow Through Project</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Landing page for The Follow Through Project, a cooperative community that helps members follow through on goals and dreams. It explains the weekly Monday video check-in, an optional deeper second hour, Flow State coworking sessions, a Discord space, and three month seasons built from sprints, with launch dates and a button to request an invite. Dark wood desk hero in soft warm light, black and earthy brown sections, cream accents and a phoenix logo. Like a community or club website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="signup.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./" aria-label="The Follow Through Project, home"><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></a>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top">
+      <a href="./" aria-label="The Follow Through Project, home"><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></a>
+      <button class="menu-btn" id="menuClose" aria-label="Close menu"><i></i><i></i></button>
+    </div>
+    <nav aria-label="Pages"><ul>
+      <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="how-it-works/">How it works</a></li>
+      <li><a href="about/">About</a></li>
+      <li><a href="faq/">FAQ</a></li>
+      <li><a href="wall/">Message wall</a></li>
+      <li><a class="btn" href="request/">Request an invite</a></li>
+    </ul></nav>
+  </div>
+</dialog>
+
+<main id="top">
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div>
+      <h1><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></h1>
+      <p class="tag"><b>A group of people who want to see each other win.</b>We help each other follow through on everything between a task and a dream.</p>
+      <a class="btn join" href="#" role="button">Request your invite</a>
+      <p class="note joinNote"></p>
+    </div>
+  </section>
+
+  <section class="band brown" id="about">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <p class="lead">The Follow Through Project is a community of people helping each other follow through on goals and dreams. Bring whatever you're working toward, big or small, and we'll show up for you while you do it.</p>
+      <span class="pill">Cooperative, never competitive</span>
+    </div>
+  </section>
+
+  <section class="band" id="week">
+    <div class="wrap">
+      <h2>How a week works</h2>
+      <div class="monday">
+        <div class="mtime">
+          <div class="h1"><small>Monday, 7 to 8 PM</small><b>Video check-in</b></div>
+          <div class="h2"><small>Optional, 8 to 9 PM</small><b>Deep talk</b></div>
+        </div>
+        <div class="steps">
+          <div><i>Wins</i><span>Share what went right this week.</span></div>
+          <div><i>Commitments</i><span>Set one to three things you'll follow through on.</span></div>
+          <div><i>What's in the way</i><span>Name it out loud so we can help.</span></div>
+          <div><i>Close</i><span>Wrap up together and head into the week.</span></div>
+          <div><i>Deep talk</i><span>In the optional hour, a member presents a topic and we go deeper.</span></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Flow State Sessions</h3><p>Co-working windows where we work side by side and get things done. The group votes on the times each sprint.</p></div>
+        <div class="card"><h3>Discord</h3><p>The place to stay connected between calls. It's a tool, not a requirement, so use it as much or as little as you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band brown" id="seasons">
+    <div class="wrap">
+      <h2>Seasons</h2>
+      <p class="lead">Each season runs three months, made of three sprints. A sprint is three weeks on, then one week off to rest and reset.</p>
+      <div class="season" aria-hidden="true">
+        <div class="sprint"><small>Sprint 1</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+        <div class="sprint"><small>Sprint 2</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+        <div class="sprint"><small>Sprint 3</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+      </div>
+      <div class="legend"><span>Week on</span><span class="off">Week off</span></div>
+      <div class="dates">
+        <div class="date"><small>Launch night</small><b>Mon, Jan 25, 2027</b><span>7 PM</span></div>
+        <div class="date alt"><small>Season 1 begins</small><b>Mon, Feb 1, 2027</b><span>First sprint starts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band invite" id="invite">
+    <div class="wrap">
+      <h2>Your invite</h2>
+      <p class="lead">There's a letter waiting for you. Open the envelope to read it.</p>
+      <a class="env" href="invite/" aria-label="Open your invite">
+        <span class="ret">The Follow Through Project</span><span class="stamp"><img src="seal-phoenix.png" alt=""></span>
+        <b>You're invited</b>
+      </a>
+      <a class="btn" href="invite/">Open your invite</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-light-text.png" alt="" width="1383" height="658">
+    <p>A group of people who want to see each other win.</p>
+    <a class="btn sm join" href="#" role="button">Request your invite</a>
+    <p class="ver">Dev v0.03</p>
+  </div>
+</footer>
+
+<script src="menu.js"></script>
+<script src="slides.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

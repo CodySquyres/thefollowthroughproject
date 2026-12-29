@@ -1,0 +1,17 @@
+# Changelog
+
+- **Dev** (thefollowthroughproject.com/dev/): every change lands here first and bumps the version.
+- **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
+- **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
+
+## v0.03
+- Message wall: scroll around, tap a note to open it, leave a message. Notes show only once approved in the Sheet.
+- On dev and tester, the forms open in preview until the Sheet is connected. Nothing is saved.
+- Three builds: dev, tester and live, with the version in each footer.
+
+## v0.02
+- Three-line menu that folds down like the envelope flap.
+- New pages: How it works, About, FAQ, Request an invite.
+
+## v0.01
+- Website and envelope invite, phoenix tab icon, slide sign-up form, Bebas Neue and Barlow fonts.

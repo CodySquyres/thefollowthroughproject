@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Follow Through Project</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Landing page for The Follow Through Project, a cooperative community that helps members follow through on goals and dreams. It explains the weekly Monday video check-in, an optional deeper second hour, Flow State coworking sessions, a Discord space, and three month seasons built from sprints, with launch dates and a button to request an invite. Dark wood desk hero in soft warm light, black and earthy brown sections, cream accents and a phoenix logo. Like a community or club website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="signup.css">
+<style>
+:root{color-scheme:dark;--bg:#000;--brown:#2a1c13;--earth:#5e412d;--cream:#e8dbc0;--ink:#f3ece0;--soft:#bcae98;--line:rgba(232,219,192,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--cream)}
+h1,h2,h3{margin:0;font-weight:400;font-family:"Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;line-height:1.02}
+h2{font-size:clamp(40px,8vw,56px);color:var(--cream)}
+p{margin:0 0 16px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+header img{height:38px;width:auto;display:block}
+nav{display:none;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--cream)}
+@media(min-width:900px){nav{display:flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cream);color:#1d140d;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn[aria-disabled=true]{background:rgba(232,219,192,.18);color:var(--cream);cursor:default}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;padding:48px 20px 64px;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.7) 100%),url(desk.jpg) center/cover}
+.hero img{width:min(92%,640px);height:auto;display:block;margin:0 auto 28px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))}
+.tag{font-size:clamp(20px,4.6vw,27px);line-height:1.35;max-width:640px;margin:0 auto 32px;color:var(--ink)}
+.tag b{display:block;color:var(--cream);font-weight:600}
+
+section.band{padding:72px 0}
+.brown{background:url(paper.png),linear-gradient(180deg,var(--brown),#1d140d)}
+.lead{font-size:clamp(19px,4vw,23px);line-height:1.45;max-width:760px;margin:20px 0}
+.pill{display:inline-block;margin-top:8px;padding:10px 18px;border:1px solid var(--cream);border-radius:999px;color:var(--cream);font-weight:600}
+
+.monday{margin:28px 0 36px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mtime{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mtime div{padding:18px}
+.mtime .h1{background:var(--earth)}
+.mtime .h2{background:repeating-linear-gradient(135deg,#1c130d 0 12px,#22170f 12px 24px);border-left:1px dashed var(--line)}
+.mtime small{display:block;font-size:14px;color:var(--soft)}
+.mtime .h1 small{color:#e9dcc6}
+.mtime b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line)}
+.steps div{background:#0d0a07;padding:16px 18px}
+.steps i{font-style:normal;font-family:"Bebas Neue",sans-serif;font-size:22px;color:var(--cream);display:block}
+.steps span{font-size:15px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:#120d09;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:30px;color:var(--cream);margin-bottom:8px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+
+.season{margin:30px 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sprint small{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.bar{display:flex;gap:3px;height:38px}
+.bar i{flex:1;border-radius:6px;background:var(--cream)}
+.bar i.off{background:transparent;border:1px dashed rgba(232,219,192,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin-bottom:36px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--cream);vertical-align:-2px;margin-right:8px}
+.legend span.off::before{background:transparent;border:1px dashed rgba(232,219,192,.6)}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.date{border-radius:16px;padding:22px;background:var(--earth)}
+.date.alt{background:var(--cream);color:#1d140d}
+.date small{display:block;font-size:14px;opacity:.85}
+.date b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin:4px 0}
+.date span{font-size:16px}
+
+.invite{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.72) 100%),url(desk.jpg) center/cover;text-align:center}
+.invite .lead{margin:16px auto 34px}
+.env{position:relative;display:block;width:min(86vw,420px);aspect-ratio:1.55;margin:0 auto 34px;border-radius:6px;background:url(paper.png),linear-gradient(160deg,#6c4b34,#4f3524);box-shadow:0 2px 3px rgba(0,0,0,.6),0 34px 50px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1);color:#f3e8da;text-decoration:none;transform:rotate(-3deg);transition:transform .3s ease}
+.env:hover,.env:focus-visible{transform:rotate(0) translateY(-4px)}
+.env:focus-visible{outline:3px solid var(--cream);outline-offset:8px}
+.env b{position:absolute;left:0;right:0;top:44%;text-align:center;font:600 clamp(42px,11vw,56px)/1 Caveat,cursive}
+.stamp{position:absolute;top:8%;right:5%;width:clamp(40px,11vw,54px);height:clamp(48px,13.2vw,64px);background:#e8dbc0;border-radius:2px;outline:2px dotted #e8dbc0;outline-offset:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.stamp img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
+.ret{position:absolute;top:9%;left:6%;font-size:clamp(10px,2.7vw,12px);line-height:1.35;color:#dccbb2;text-align:left;font-weight:600;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.env{transition:none}}
+
+.glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at clamp(56px,calc(6vw + 48px),110px) clamp(56px,calc(5vh + 48px),110px),rgba(255,184,96,.34),rgba(255,150,70,.14) 22%,rgba(255,140,60,.04) 45%,transparent 65%);animation:gl 3.2s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.9}30%{opacity:1}55%{opacity:.78}80%{opacity:.95}}
+.hero>div:not(.glow){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+footer{padding:44px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px}
+footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
+.ver{font-size:12px;opacity:.5;text-align:center;margin:14px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="The Follow Through Project, back to top"><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></a>
+    <nav aria-label="Sections">
+      <a href="#about">What it is</a><a href="#week">How a week works</a><a href="#seasons">Seasons</a><a href="#invite">Your invite</a>
+    </nav>
+    <a class="btn sm join" href="#" role="button">Request your invite</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div>
+      <h1><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></h1>
+      <p class="tag"><b>A group of people who want to see each other win.</b>We help each other follow through on everything between a task and a dream.</p>
+      <a class="btn join" href="#" role="button">Request your invite</a>
+      <p class="note joinNote"></p>
+    </div>
+  </section>
+
+  <section class="band brown" id="about">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <p class="lead">The Follow Through Project is a community of people helping each other follow through on goals and dreams. Bring whatever you're working toward, big or small, and we'll show up for you while you do it.</p>
+      <span class="pill">Cooperative, never competitive</span>
+    </div>
+  </section>
+
+  <section class="band" id="week">
+    <div class="wrap">
+      <h2>How a week works</h2>
+      <div class="monday">
+        <div class="mtime">
+          <div class="h1"><small>Monday, 7 to 8 PM</small><b>Video check-in</b></div>
+          <div class="h2"><small>Optional, 8 to 9 PM</small><b>Deep talk</b></div>
+        </div>
+        <div class="steps">
+          <div><i>Wins</i><span>Share what went right this week.</span></div>
+          <div><i>Commitments</i><span>Set one to three things you'll follow through on.</span></div>
+          <div><i>What's in the way</i><span>Name it out loud so we can help.</span></div>
+          <div><i>Close</i><span>Wrap up together and head into the week.</span></div>
+          <div><i>Deep talk</i><span>In the optional hour, a member presents a topic and we go deeper.</span></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Flow State Sessions</h3><p>Co-working windows where we work side by side and get things done. The group votes on the times each sprint.</p></div>
+        <div class="card"><h3>Discord</h3><p>The place to stay connected between calls. It's a tool, not a requirement, so use it as much or as little as you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band brown" id="seasons">
+    <div class="wrap">
+      <h2>Seasons</h2>
+      <p class="lead">Each season runs three months, made of three sprints. A sprint is three weeks on, then one week off to rest and reset.</p>
+      <div class="season" aria-hidden="true">
+        <div class="sprint"><small>Sprint 1</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+        <div class="sprint"><small>Sprint 2</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+        <div class="sprint"><small>Sprint 3</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
+      </div>
+      <div class="legend"><span>Week on</span><span class="off">Week off</span></div>
+      <div class="dates">
+        <div class="date"><small>Launch night</small><b>Mon, Jan 25, 2027</b><span>7 PM</span></div>
+        <div class="date alt"><small>Season 1 begins</small><b>Mon, Feb 1, 2027</b><span>First sprint starts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band invite" id="invite">
+    <div class="wrap">
+      <h2>Your invite</h2>
+      <p class="lead">There's a letter waiting for you. Open the envelope to read it.</p>
+      <a class="env" href="invite/" aria-label="Open your invite">
+        <span class="ret">The Follow Through Project</span><span class="stamp"><img src="seal-phoenix.png" alt=""></span>
+        <b>You're invited</b>
+      </a>
+      <a class="btn" href="invite/">Open your invite</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-light-text.png" alt="" width="1383" height="658">
+    <p>A group of people who want to see each other win.</p>
+    <a class="btn sm join" href="#" role="button">Request your invite</a>
+    <p class="ver">Tester v0.01</p>
+  </div>
+</footer>
+
+<script src="signup.js"></script>
+</body>
+</html>
