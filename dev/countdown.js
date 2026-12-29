@@ -1,4 +1,4 @@
-// Counts down to the first Check-In: Monday, Jan 25, 2027, 7 PM Pacific.
+// Counts down to the first meeting: Monday, Jan 25, 2027, 7 PM Pacific.
 (() => {
   const START = Date.parse('2027-01-25T19:00:00-08:00'), HOUR = 3600000;
   const block = document.getElementById('countdown'), clock = document.getElementById('clock');
@@ -13,8 +13,8 @@
     const left = START - Date.now();
     if (left <= -HOUR) { block.hidden = true; return; } // the first call is over
     if (left <= 0) {
-      clock.hidden = true;
-      document.getElementById('countTitle').textContent = 'The first Check-In is happening now';
+      clock.hidden = document.getElementById('cal').hidden = true;
+      document.getElementById('countTitle').textContent = 'The first meeting is happening now';
     } else {
       const s = Math.ceil(left / 1000);
       [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((n, i) => {

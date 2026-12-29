@@ -47,6 +47,7 @@
     <div>
       <h1><img src="logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></h1>
       <p class="tag"><b>A group of people who want to see each other win.</b>We help each other follow through on everything between a task and a dream.</p>
+      <p class="who">For anyone working toward something, big or small.</p>
       <a class="btn join" href="#" role="button">Request your invite</a>
       <p class="note joinNote"></p>
     </div>
@@ -54,7 +55,7 @@
 
   <section class="count" id="countdown">
     <div class="wrap">
-      <h2 id="countTitle">First Check-In</h2>
+      <h2 id="countTitle">First Meeting</h2>
       <div class="clock" id="clock" role="timer" hidden>
         <div><b></b><small>Days</small></div>
         <div><b></b><small>Hours</small></div>
@@ -62,55 +63,44 @@
         <div><b></b><small>Seconds</small></div>
       </div>
       <p>Monday, Jan 25, 7 PM Pacific<span id="yourTime"></span></p>
-    </div>
-  </section>
-
-  <section class="band brown" id="about">
-    <div class="wrap">
-      <h2>What it is</h2>
-      <p class="lead">The Follow Through Project is a community of people helping each other follow through on goals and dreams. Bring whatever you're working toward, big or small, and we'll show up for you while you do it.</p>
-      <span class="pill">Cooperative, never competitive</span>
-    </div>
-  </section>
-
-  <section class="band" id="week">
-    <div class="wrap">
-      <h2>How a week works</h2>
-      <div class="monday">
-        <div class="part">
-          <h3><small>Monday, 7 to 8 PM</small>Check-In</h3>
-          <ul>
-            <li><b>Wins</b>Share what went right this week.</li>
-            <li><b>Commitments</b>Set one to three things you'll follow through on.</li>
-            <li><b>What's in the way</b>Name it out loud so we can help.</li>
-            <li><b>Close</b>Wrap up together and head into the week.</li>
-          </ul>
+      <details class="cal" id="cal">
+        <summary>Add to my calendar</summary>
+        <div>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Follow%20Through%20Project%3A%20First%20Meeting&amp;dates=20270126T030000Z/20270126T040000Z" target="_blank" rel="noopener">Google Calendar</a>
+          <a href="first-meeting.ics">Apple or Outlook</a>
         </div>
-        <div class="part deeper">
-          <h3><small>Optional, 8 to 9 PM</small>Deeper Level</h3>
-          <p>In the optional hour, a member brings a topic and we have an open discussion about life.</p>
-        </div>
-      </div>
-      <div class="cards">
-        <div class="card"><h3>Flow State Sessions</h3><p>Co-working windows where we work side by side and get things done. The group votes on the times each sprint.</p></div>
-        <div class="card"><h3>Discord</h3><p>The place to stay connected between calls. It's a tool, not a requirement, so use it as much or as little as you like.</p></div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <section class="band brown" id="seasons">
+  <section class="band brown">
     <div class="wrap">
-      <h2>Seasons</h2>
-      <p class="lead">Each season runs three months, made of three sprints. A sprint is three weeks on, then one week off to rest and reset.</p>
-      <div class="season" aria-hidden="true">
-        <div class="sprint"><small>Sprint 1</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
-        <div class="sprint"><small>Sprint 2</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
-        <div class="sprint"><small>Sprint 3</small><div class="bar"><i></i><i></i><i></i><i class="off"></i></div></div>
-      </div>
-      <div class="legend"><span>Week on</span><span class="off">Week off</span></div>
-      <div class="dates">
-        <div class="date"><small>Launch night</small><b>Mon, Jan 25, 2027</b><span>7 PM</span></div>
-        <div class="date alt"><small>Season 1 begins</small><b>Mon, Feb 1, 2027</b><span>First sprint starts</span></div>
+      <h2>How it works</h2>
+      <ol class="three">
+        <li><h3>Request an invite</h3><p>Three short questions, one at a time.</p></li>
+        <li><h3>Join the Monday Check-In</h3><p>One call a week, 7 to 8 PM.</p></li>
+        <li><h3>Follow through together</h3><p>We'll show up for you while you do it.</p></li>
+      </ol>
+      <a class="more" href="how-it-works/">See how a week works</a>
+    </div>
+  </section>
+
+  <section class="band desk" id="homeNotes" hidden>
+    <div class="wrap">
+      <h2>Encouragement</h2>
+      <ul class="few"></ul>
+      <a class="more" href="wall/">Read the wall</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap me">
+      <div class="photo">Placeholder: photo of Cody</div>
+      <div>
+        <h2>From Cody</h2>
+        <p class="lead todo">Placeholder: one or two sentences from Cody go here.</p>
+        <p class="lead">Cody ran The Phoenix Process in 2020.</p>
+        <a class="more" href="about/">About the project</a>
       </div>
     </div>
   </section>
@@ -121,7 +111,7 @@
     <img src="logo-light-text.png" alt="" width="1383" height="658">
     <p>A group of people who want to see each other win.</p>
     <a class="btn sm join" href="#" role="button">Request your invite</a>
-    <p class="ver">Dev v0.21</p>
+    <p class="ver">Dev v0.22</p>
   </div>
 </footer>
 
@@ -129,5 +119,7 @@
 <script src="menu.js"></script>
 <script src="slides.js"></script>
 <script src="signup.js"></script>
+<script src="notes.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

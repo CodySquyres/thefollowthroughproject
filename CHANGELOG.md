@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.22
+- Home rebuilt: title, countdown, three steps, a few notes, a word from Cody (placeholder), and the invite button. The full week and seasons stay on How it works.
+- The countdown says "First Meeting" and can be added to a calendar.
+
 ## v0.21
 - Resources: the book is smaller, so its cover, edges and the desk show.
 - Removed the repeated "Want in?" block from How it works and About.
