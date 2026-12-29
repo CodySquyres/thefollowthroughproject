@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.17
+- The wall is now "Words of Encouragement", with a first-visit pop-up and a ? button that reopens it.
+- Every page except Home shows its name in the header.
+
 ## v0.16
 - The message wall is now the Wall of Encouragement: new title, button, question and test notes.
 

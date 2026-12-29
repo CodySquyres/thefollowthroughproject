@@ -106,7 +106,19 @@
 
   // The hint fades once there are notes to look at and someone has had time to read it, or starts moving.
   const hideHint = () => { if (plane.childElementCount) status.classList.add('gone'); };
-  setTimeout(hideHint, 6000);
+
+  // A short pop-up explains the wall on someone's first visit. The ? button opens it again.
+  const intro = document.getElementById('intro'), seen = 'wall-intro:' + SITE.pathname;
+  document.getElementById('help').addEventListener('click', () => intro.showModal());
+  document.getElementById('introClose').addEventListener('click', () => intro.close());
+  intro.addEventListener('click', e => { if (e.target === intro) intro.close(); });
+  intro.addEventListener('close', () => {
+    try { localStorage.setItem(seen, '1'); } catch {} // private browsing may refuse
+    setTimeout(hideHint, 6000);
+  });
+  let first = true;
+  try { first = !localStorage.getItem(seen); } catch {}
+  if (first) intro.showModal(); else setTimeout(hideHint, 6000);
   wall.addEventListener('pointerdown', hideHint);
 
   const fingers = new Map();
