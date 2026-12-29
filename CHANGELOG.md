@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.16
+- The message wall is now the Wall of Encouragement: new title, button, question and test notes.
+
 ## v0.15
 - Sign-ups and wall messages on dev now save to the Google Sheet. Approved messages show on the wall, ahead of the test notes.
 

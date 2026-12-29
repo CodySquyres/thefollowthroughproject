@@ -1,36 +1,36 @@
 {
-  // Made-up notes, shown only on dev and tester until the Sheet is connected.
+  // Made-up notes, shown only on dev and tester, after any approved ones.
   const SAMPLES = [
-    ["I finally sent the email I'd been putting off for a month.", "Maya"],
-    ["Day 12 of walking every morning. The dog is thrilled.", "Theo"],
+    ["Keep going. I'm rooting for you.", "Maya"],
+    ["You don't have to do it all today. Just the next bit.", "Theo"],
     ["To whoever needs it: you're allowed to begin again today.", ""],
-    ["I'm going to finish my first song by spring.", "Rosa"],
-    ["Called my dad. We talked for an hour.", ""],
-    ["Some weeks the thing I follow through on is rest.", "June"],
-    ["I want to open a little bakery. There, I said it out loud.", "Priya"],
-    ["Cleaned out the garage. Found my old camera. Taking it out this weekend.", "Walt"],
-    ["Thank you for showing up for me when I didn't.", ""],
-    ["One page a day. That's all. One page.", "Noor"],
-    ["I signed up for the class. I'm nervous and I'm going anyway.", "Eli"],
-    ["Keep going. I'm rooting for you.", "Bea"],
-    ["This one's a longer test note, so you can see how a full letter looks. I've started this same project four times. This time I told someone about it, and she asks me how it's going every week. It turns out that was the missing piece. I'm almost there.", "Marcus"],
-    ["I cooked dinner at home five nights in a row.", "Ines"],
-    ["I'm learning to swim. I'm 52.", "Gloria"],
-    ["Dear future me: I hope you kept the garden.", ""],
-    ["I asked for help today and nothing bad happened.", "Sam"],
-    ["Paid off the last of it. I cried in the parking lot.", ""],
-    ["I'm writing letters to my grandkids, one for every birthday.", "Harold"],
-    ["Some days it's ten minutes. Ten minutes still counts.", "Kei"],
-    ["I applied. Whatever happens, I applied.", "Dani"],
-    ["My guitar has new strings and I have no more excuses.", "Leo"],
-    ["I'm going to say yes to the trip.", "Amara"],
-    ["I put my phone in a drawer and read a whole book.", ""],
-    ["I told my best friend about the dream. She said, okay, when do we start?", "Tess"],
-    ["Fixed the porch step. It only took three years.", "Frank"],
-    ["I don't have it figured out, but I showed up.", ""],
-    ["I ran a mile without stopping. A whole mile.", "Joy"],
-    ["If you're reading this, go drink some water and send that text.", "Olive"],
-    ["I want to be someone who finishes things. Starting with this note.", "Ben"]
+    ["Starting is the hard part. You already did it.", "Rosa"],
+    ["Ten minutes counts. Go do your ten minutes.", ""],
+    ["Rest is part of it too. Come back tomorrow.", "June"],
+    ["Say the dream out loud. Somebody will want to help.", "Priya"],
+    ["I was scared the first day too. It gets lighter.", "Walt"],
+    ["Somebody noticed you showing up. I promise.", ""],
+    ["One page a day is still a book.", "Noor"],
+    ["Be nervous. Go anyway.", "Eli"],
+    ["You're closer than you were last week.", "Bea"],
+    ["This one's a longer test note, so you can see how a full letter looks. If you're on your fourth try, good. That means you came back three times. Tell one person what you're working on and let them ask you about it every week. That was the missing piece for me. You're almost there.", "Marcus"],
+    ["Small steps still move you forward.", "Ines"],
+    ["I learned to swim at 52. It's not too late.", "Gloria"],
+    ["Future you is already saying thank you.", ""],
+    ["Ask for help. It's braver than it looks.", "Sam"],
+    ["Bad week? You still get another Monday.", ""],
+    ["Someone's proud of you, even if they forgot to say it.", "Harold"],
+    ["Slow is fine. Stopped is fine too. Just start again.", "Kei"],
+    ["You applied. That was the brave part.", "Dani"],
+    ["Pick the guitar back up. It missed you.", "Leo"],
+    ["Say yes to the thing you keep thinking about.", "Amara"],
+    ["Nobody else can make what you're making.", ""],
+    ["Text the friend. They'd love to hear from you.", "Tess"],
+    ["It took me three years to fix one porch step. You're doing great.", "Frank"],
+    ["You don't need it all figured out. Just show up.", ""],
+    ["The first mile is the longest one. You've got this.", "Joy"],
+    ["Drink some water. Then go do the thing.", "Olive"],
+    ["Finish it badly. You can fix it later.", "Ben"]
   ].map(([message, name]) => ({ message, name }));
   const PAPERS = ['#fdfcf9', '#e8dbc0', '#f1ede6', '#d9c3a0', '#6c4b34'];
 
@@ -227,7 +227,7 @@
       const answer = await (await fetch(SHEET_URL + '?messages=1')).json();
       if (!answer.ok) throw new Error('not loaded');
       notes = TESTING ? [...answer.messages, ...SAMPLES] : answer.messages; // test notes never show on the live site
-      status.textContent = notes.length ? 'Drag around, pinch to zoom, tap to open.' : 'No notes yet. Leave the first one.';
+      status.textContent = notes.length ? 'Drag around, pinch to zoom, tap to open.' : "No notes yet. Leave the first one for someone who's trying.";
       layout();
     } catch {
       status.textContent = "The notes didn't load. Please refresh the page.";
@@ -240,14 +240,14 @@
     leave.setAttribute('aria-disabled', 'true');
   } else {
     leave.addEventListener('click', slideForm({
-      label: 'Leave a message',
+      label: 'Leave an encouraging note',
       type: 'message',
       questions: [
-        { name: 'message', ask: "What's your message?", max: 280, long: true, missing: 'Please write a message.' },
+        { name: 'message', ask: "What would you say to someone who's trying?", max: 280, long: true, missing: 'Please write a note first.' },
         { name: 'name', ask: "What's your first name?", max: 80, fill: 'given-name' }
       ],
       thanks: () => 'Thank you',
-      after: "Thanks, your note will appear once it's reviewed."
+      after: "Someone needed that. Your note will appear once it's reviewed."
     }));
   }
 }
