@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.59
+- Removed the Meetup icon from the menu and footer.
+
 ## v0.58
 - Removed the line "It only takes a minute." under the invite buttons.
 
