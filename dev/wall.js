@@ -206,6 +206,7 @@
     zoom = 1;
     x = (wall.clientWidth - plane.offsetWidth) / 2;
     y = (wall.clientHeight - plane.offsetHeight) / 2;
+    zoomTo(0.6, wall.clientWidth / 2, wall.clientHeight / 2); // opens zoomed out, centred
     draw();
   };
   let width = innerWidth;
