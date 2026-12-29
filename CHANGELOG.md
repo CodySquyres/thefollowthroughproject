@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.31
+- Leave a note: the Instagram question says to copy and paste your link.
+
 ## v0.30
 - Encouragement: every note on the wall is the same size, with longer ones cut off until opened.
 
