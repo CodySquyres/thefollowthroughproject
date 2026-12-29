@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.43
+- New colors from Cody's palette (Moss, Olive, Clay, Greige, Bone) in place of navy and amber. Header and footer are Moss.
+
 ## v0.42
 - Color test: deep slate navy backgrounds and golden amber buttons, menu icon and lines, with the same off-white text.
 
