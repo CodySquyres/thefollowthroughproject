@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.73
+- The golden phoenix is now on every small icon: browser tab icons (gold on black, matching the Home Screen icon) and the header.
+
 ## v0.72
 - Where it's headed is its own page, in the menu. It's no longer a section on How it works.
 - Resources is now a page with two choices: Preferred Services (the book, retitled) and Encouragement (the wall). Encouragement is no longer in the menu.
