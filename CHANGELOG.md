@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.51
+- Fixed the invite window on iPhone, where only its title bar showed. It now also stays above the keyboard.
+
 ## v0.50
 - The footer is black.
 

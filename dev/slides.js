@@ -103,10 +103,22 @@ function slideForm({ label, type, small, questions, thanks, after }) {
   box.querySelector('.su-x').addEventListener('click', () => box.close());
   box.querySelector('.su-done .su-btn').addEventListener('click', () => box.close());
 
+  // A phone's keyboard covers the page without resizing it, so the window follows the part that is still in view.
+  const view = window.visualViewport;
+  const fit = () => {
+    if (!small || !view || view.scale > 1.01) return;
+    box.style.setProperty('--see', `${view.height}px`);
+    box.style.setProperty('--from', `${view.offsetTop}px`);
+    box.classList.toggle('tight', view.height < 480);
+  };
+  view?.addEventListener('resize', fit);
+  view?.addEventListener('scroll', fit);
+
   return () => {
     if (at === last) forms.forEach(f => f.reset());
     forms.forEach(f => { f.querySelector('.su-err').textContent = ''; });
     count();
+    fit();
     box.showModal();
     if (!sending) go(at === last ? 0 : at);
   };

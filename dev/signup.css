@@ -31,19 +31,31 @@ html:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.su,.su *{animation:none!important;transition:none!important}}
 .su-count{margin:8px 0 0;text-align:right;font-size:14px;color:#c8c8c8}
 
-/* The invite request opens as a small window over the page. On phones it sits high, so the keyboard doesn't cover it. */
-.su-win{inset:0;width:min(calc(100% - 32px),460px);height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:max(16px,11vh) auto auto;border:1px solid #aba290;border-radius:16px;background:#43382c;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+/* The invite request opens as a small window over the page. slides.js keeps --see and --from set to the part of the
+   screen above the phone's keyboard. The body takes its height from the questions: Safari collapses it if it has to flex. */
+.su-win{--gap:max(12px,calc(var(--see,100vh)*.11));--bar:52px;top:calc(var(--from,0px) + var(--gap));bottom:auto;width:min(calc(100% - 32px),460px);height:auto;margin:0 auto;border:1px solid #aba290;border-radius:16px;background:#43382c;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.su-win[open]{display:block}
 .su-win::backdrop{background:rgba(0,0,0,.66)}
 .su-win .su-top{flex-wrap:wrap;gap:0;padding:0;background:#21201f}
 .su-win .su-name{flex:1;margin:0;padding-left:20px;font:400 24px/1 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em}
-.su-win .su-x{width:52px;height:52px}
+.su-win .su-x{width:52px;height:var(--bar)}
 .su-win .su-x:focus-visible{outline-offset:-6px}
 .su-win .su-meter{order:1;flex:0 0 100%;height:6px;border-radius:0}
 .su-win .su-meter i{border-radius:0}
-.su-win .su-track{min-height:0}
-.su-win .su-slide{padding:26px 20px 24px}
+.su-win .su-slide{max-height:calc(var(--see,100vh) - var(--gap) - 12px - var(--bar) - 8px);padding:26px 20px 24px}
 .su-win .su-q{margin-bottom:14px;font-size:34px}
 .su-win .su-q small,.su-win .su-back{color:#ececec}
 .su-win .su-done img{width:64px;margin-bottom:14px}
 .su-win .su-done p{margin-bottom:20px;font-size:18px}
-@media(min-width:700px){.su-win{margin:auto}}
+@media(min-width:700px){.su-win{--gap:max(12px,calc(var(--see,100vh)*.22))}}
+/* Little room, as when the keyboard is open: everything sits closer together. */
+.su-win.tight{--gap:8px;--bar:44px}
+.su-win.tight .su-slide{padding:12px 20px}
+.su-win.tight .su-q{margin-bottom:4px;font-size:28px}
+.su-win.tight .su-q small{margin-top:2px;font-size:15px}
+.su-win.tight .su-slide input{padding:6px 0}
+.su-win.tight .su-err{margin-top:8px;line-height:1.3}
+.su-win.tight .su-row{margin-top:12px}
+.su-win.tight .su-btn,.su-win.tight .su-back{min-height:44px}
+.su-win.tight .su-done img{width:40px;margin-bottom:8px}
+.su-win.tight .su-done p{margin-bottom:12px;line-height:1.4}
