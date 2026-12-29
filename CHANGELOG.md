@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.23
+- Home: removed the notes section and the Phoenix Process line.
+- Resources cover: just the word, over a faint phoenix.
+
 ## v0.22
 - Home rebuilt: title, countdown, three steps, a few notes, a word from Cody (placeholder), and the invite button. The full week and seasons stay on How it works.
 - The countdown says "First Meeting" and can be added to a calendar.

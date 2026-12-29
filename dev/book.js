@@ -31,7 +31,7 @@
       const el = make('div', 'face cover');
       const open = make('button', 'coverbtn');
       const seal = make('img'); seal.src = '../seal-phoenix.png'; seal.alt = '';
-      open.append(seal, make('b', '', 'Resources'), make('small', '', 'The Follow Through Project'));
+      open.append(seal, make('b', '', 'Resources'));
       open.setAttribute('aria-label', 'Open the resources book');
       open.dataset.go = 1;
       el.append(open);

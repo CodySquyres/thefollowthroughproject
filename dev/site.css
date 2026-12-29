@@ -46,12 +46,6 @@ section.band{padding:72px 0}
 .three li::before{content:counter(n);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--cream);color:#1d140d;font:400 25px/41px "Bebas Neue",sans-serif;text-align:center}
 .three h3{font-size:28px;line-height:1.1;padding-top:6px;color:var(--cream)}
 .three p{margin:4px 0 0;color:var(--soft)}
-.desk{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.72) 100%),url(desk.jpg) center/cover}
-.desk[hidden]{display:none}
-.few{list-style:none;margin:30px 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
-.few .slip{--c:#fdfcf9;--r:-1.2deg;position:relative;width:auto;min-height:0;padding:30px 20px 16px;cursor:default}
-.few .slip:nth-child(2){--c:#e8dbc0;--r:1deg}.few .slip:nth-child(3){--c:#f1ede6;--r:-.6deg}
-.few .slip:hover{transform:rotate(var(--r))}
 .me{display:grid;gap:26px;align-items:center}
 .me .lead{margin:14px 0}
 .photo{display:grid;place-items:center;width:min(100%,260px);aspect-ratio:1;padding:20px;border:2px dashed rgba(232,219,192,.5);border-radius:16px;color:var(--soft);text-align:center}
@@ -242,9 +236,8 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 
 .cover{inset:-9px -9px -9px 0;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 5%,rgba(255,255,255,.07) 6%,rgba(255,255,255,0) 8%),linear-gradient(135deg,#6b4a33,#452e1f);box-shadow:0 22px 44px rgba(0,0,0,.6)}
 .coverbtn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);width:100%;border:0;background:none;color:var(--cream);cursor:pointer}
-.coverbtn img{width:calc(var(--u)*11);height:auto}
-.coverbtn b{font:400 calc(var(--u)*6.4)/1 "Bebas Neue",sans-serif;letter-spacing:.05em}
-.coverbtn small{font:600 max(13px,calc(var(--u)*1.5))/1.2 Barlow,sans-serif}
+.coverbtn img{position:absolute;top:50%;left:50%;width:calc(var(--u)*21);height:auto;transform:translate(-50%,-50%);opacity:.28}
+.coverbtn b{position:relative;font:400 calc(var(--u)*6.4)/1 "Bebas Neue",sans-serif;letter-spacing:.05em}
 .coverbtn:focus-visible{outline:3px solid #fff;outline-offset:-8px}
 
 .bookbar{position:relative;display:flex;justify-content:center;gap:8px;padding:4px 12px calc(12px + env(safe-area-inset-bottom))}
