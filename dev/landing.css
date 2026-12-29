@@ -9,7 +9,7 @@
 .landing .tag b{margin-bottom:6px;font-size:clamp(19px,5vw,23px);line-height:1.3;text-wrap:balance}
 .landing .count{margin-top:28px;padding:0;border:0;background:none}
 .landing .clock{gap:8px;margin-top:10px}
-.landing .clock div{--soft:var(--ink);padding:10px 4px 8px;background:var(--river)}
+.landing .clock div{--soft:var(--ink);padding:10px 4px 8px;background:var(--earth)}
 .landing .clock b{font-size:clamp(36px,10vw,48px)}
 .landing .count p{margin-top:12px;font-size:17px}
 .landing .cal{margin-top:0}
@@ -17,10 +17,10 @@
 .landing .cal div{margin-top:0}
 .landing footer{padding:18px 20px}
 .landing footer img{height:40px;margin:0 auto}
-.ask{--soft:var(--ink);padding:22px 20px;border:1px solid var(--gray);border-radius:16px;background:var(--river)}
+.ask{--soft:var(--ink);padding:22px 20px;border:1px solid var(--sand);border-radius:16px;background:var(--earth)}
 .ask form{margin-top:12px;text-align:left}
 .ask label{display:block;margin-bottom:4px;font-size:15px;font-weight:600}
-.ask input{display:block;width:100%;min-height:48px;margin-bottom:14px;padding:0 14px;border:1px solid var(--gray);border-radius:10px;background:var(--deep);color:var(--ink);font:400 18px/1.3 Barlow,sans-serif}
+.ask input{display:block;width:100%;min-height:48px;margin-bottom:14px;padding:0 14px;border:1px solid var(--sand);border-radius:10px;background:var(--deep);color:var(--ink);font:400 18px/1.3 Barlow,sans-serif}
 .ask input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .ask .btn{width:100%;font-family:inherit}
 .ask .btn:disabled{opacity:.6;cursor:default}

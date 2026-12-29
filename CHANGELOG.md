@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.46
+- New colors: Ash header and footer, Terracotta buttons, Sand accents and dark brown blocks. The From Cody block on Home is unchanged.
+
 ## v0.45
 - New colors: Charcoal Stone header and footer, River Gray blocks, Pebble accents and Cedar Brown buttons. The From Cody block on Home is unchanged.
 
