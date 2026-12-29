@@ -1,19 +1,37 @@
 {
+  // Made-up notes, shown only on dev and tester until the Sheet is connected.
   const SAMPLES = [
-    "I finally sent the email I'd been putting off for a month.",
-    "Day 12 of walking every morning. The dog is thrilled.",
-    "To whoever needs it: you're allowed to begin again today.",
-    "I'm going to finish my first song by spring.",
-    "Called my dad. We talked for an hour.",
-    "Some weeks the thing I follow through on is rest.",
-    "I want to open a little bakery. There, I said it out loud.",
-    "Cleaned out the garage. Found my old camera. Taking it out this weekend.",
-    "Thank you for showing up for me when I didn't.",
-    "One page a day. That's all. One page.",
-    "I signed up for the class. I'm nervous and I'm going anyway.",
-    "Keep going. I'm rooting for you.",
-    "This is a longer sample note, so you can see what happens when someone has a lot to say. On the wall it gets trimmed to a few lines, and when you tap it the whole note opens up full size so you can read every word."
-  ].map(message => ({ message, name: '', sample: true }));
+    ["I finally sent the email I'd been putting off for a month.", "Maya"],
+    ["Day 12 of walking every morning. The dog is thrilled.", "Theo"],
+    ["To whoever needs it: you're allowed to begin again today.", ""],
+    ["I'm going to finish my first song by spring.", "Rosa"],
+    ["Called my dad. We talked for an hour.", ""],
+    ["Some weeks the thing I follow through on is rest.", "June"],
+    ["I want to open a little bakery. There, I said it out loud.", "Priya"],
+    ["Cleaned out the garage. Found my old camera. Taking it out this weekend.", "Walt"],
+    ["Thank you for showing up for me when I didn't.", ""],
+    ["One page a day. That's all. One page.", "Noor"],
+    ["I signed up for the class. I'm nervous and I'm going anyway.", "Eli"],
+    ["Keep going. I'm rooting for you.", "Bea"],
+    ["This one's a longer test note, so you can see how a full letter looks. I've started this same project four times. This time I told someone about it, and she asks me how it's going every week. It turns out that was the missing piece. I'm almost there.", "Marcus"],
+    ["I cooked dinner at home five nights in a row.", "Ines"],
+    ["I'm learning to swim. I'm 52.", "Gloria"],
+    ["Dear future me: I hope you kept the garden.", ""],
+    ["I asked for help today and nothing bad happened.", "Sam"],
+    ["Paid off the last of it. I cried in the parking lot.", ""],
+    ["I'm writing letters to my grandkids, one for every birthday.", "Harold"],
+    ["Some days it's ten minutes. Ten minutes still counts.", "Kei"],
+    ["I applied. Whatever happens, I applied.", "Dani"],
+    ["My guitar has new strings and I have no more excuses.", "Leo"],
+    ["I'm going to say yes to the trip.", "Amara"],
+    ["I put my phone in a drawer and read a whole book.", ""],
+    ["I told my best friend about the dream. She said, okay, when do we start?", "Tess"],
+    ["Fixed the porch step. It only took three years.", "Frank"],
+    ["I don't have it figured out, but I showed up.", ""],
+    ["I ran a mile without stopping. A whole mile.", "Joy"],
+    ["If you're reading this, go drink some water and send that text.", "Olive"],
+    ["I want to be someone who finishes things. Starting with this note.", "Ben"]
+  ].map(([message, name]) => ({ message, name, sample: true }));
   const PAPERS = ['#fdfcf9', '#e8dbc0', '#f1ede6', '#d9c3a0', '#6c4b34'];
 
   const wall = document.getElementById('wall');
@@ -28,7 +46,9 @@
     const text = document.createElement(tag);
     text.textContent = note.message;
     el.append(text);
-    if (note.name) { const from = document.createElement('small'); from.textContent = note.name; el.append(from); }
+    const from = document.createElement('small');
+    from.textContent = note.name || 'Anonymous';
+    el.append(from);
     if (note.sample) { const mark = document.createElement('em'); mark.textContent = 'Sample'; el.append(mark); }
   };
   const paper = (el, i) => {
@@ -42,8 +62,11 @@
     close.textContent = '\u00d7';
     close.addEventListener('click', () => big.close());
     fill(big, notes[i], 'p');
-    paper(big, i);
     big.append(close);
+    // Start on the letter itself, so no focus box shows around the close button.
+    const text = big.querySelector('p');
+    text.tabIndex = -1;
+    text.autofocus = true;
     big.showModal();
     big.scrollTop = 0;
   };

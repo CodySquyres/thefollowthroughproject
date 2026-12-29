@@ -148,14 +148,14 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .leave svg{width:20px;height:20px}
 .leave[aria-disabled=true]{background:#3b2c20}
 .wallpage .ver{position:absolute;z-index:3;left:20px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;pointer-events:none}
-.bigslip{width:min(90vw,520px);max-height:84vh;max-height:84dvh;padding:44px clamp(22px,6vw,40px) 26px;border:0;border-radius:4px;overflow-y:auto;background:url(paper.png),var(--c,#fdfcf9);color:#2a1c13;box-shadow:0 40px 80px rgba(0,0,0,.8)}
-.bigslip.dark{color:#f3e8da}
+.bigslip{--row:clamp(40px,10vw,48px);width:min(94vw,660px);height:90vh;height:min(90dvh,860px);max-width:none;max-height:none;padding:64px clamp(24px,7vw,56px) 28px;border:0;border-radius:4px;overflow-y:auto;background:url(paper.png),#fdfcf9;color:#2a1c13;box-shadow:0 40px 80px rgba(0,0,0,.8)}
+.bigslip[open]{display:flex;flex-direction:column}
 .bigslip::backdrop{background:rgba(0,0,0,.72)}
 .bigslip[open]{animation:lift .28s ease}
 @keyframes lift{from{opacity:0;transform:scale(.86) rotate(-2deg)}}
-.bigslip p{margin:0;font:600 clamp(30px,7.5vw,40px)/1.15 Caveat,cursive;overflow-wrap:anywhere;white-space:pre-line}
-.bigslip small{font-size:16px;margin-top:18px}
+.bigslip p{flex:1 0 auto;outline:0;margin:0;background:repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),rgba(94,65,45,.22) calc(var(--row) - 1px) var(--row));font:600 clamp(28px,7.4vw,36px)/var(--row) Caveat,cursive;overflow-wrap:anywhere;white-space:pre-line}
+.bigslip small{margin-top:20px;text-align:right;font:600 clamp(34px,9vw,44px)/1.1 Caveat,cursive;opacity:1}
 .bigslip em{right:auto;left:14px;top:12px;font-size:13px}
-.bigslip button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.bigslip button{position:absolute;right:8px;top:8px;width:48px;height:48px;border:0;background:none;color:inherit;font-size:32px;line-height:1;cursor:pointer}
 .bigslip button:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){.bigslip[open]{animation:none}.slip{transition:none}}
