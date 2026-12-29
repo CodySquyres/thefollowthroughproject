@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.42
+- Color test: deep slate navy backgrounds and golden amber buttons, menu icon and lines, with the same off-white text.
+
 ## v0.41
 - Text is a soft neutral off-white instead of pure white.
 
