@@ -1,4 +1,4 @@
-// The social icons in the footer and the menu, and the email in the footer. Paste each full profile link between its quotes.
+// The social icons and email in the footer and the menu. Paste each full profile link between its quotes.
 // An icon with no link yet shows only on dev, where it does nothing. Tester and live leave it out.
 {
   const EMAIL = 'thefollowthroughproject@gmail.com';
@@ -31,17 +31,27 @@
     return row;
   };
 
-  document.querySelector('.menu nav')?.append(icons());
-
-  const logo = document.querySelector('footer img');
-  if (logo) {
-    logo.after(icons());
+  const email = () => {
     const mail = document.createElement('p'), address = document.createElement('a');
     mail.className = 'mail';
     address.href = `mailto:${EMAIL}`;
     address.textContent = EMAIL;
     mail.append(address);
+    return mail;
+  };
+
+  const nav = document.querySelector('.menu nav');
+  if (nav) {
+    const more = document.createElement('div');
+    more.className = 'menu-more';
+    more.append(icons(), email());
+    nav.append(more);
+  }
+
+  const logo = document.querySelector('footer img');
+  if (logo) {
+    logo.after(icons());
     const box = logo.parentElement, version = box.querySelector('.ver');
-    version ? version.before(mail) : box.append(mail);
+    version ? version.before(email()) : box.append(email());
   }
 }

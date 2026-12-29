@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.61
+- In the menu, a short white line now separates the pages from the social icons, with the email right below them. The Request an invite button is gone from the menu.
+
 ## v0.60
 - The FAQ ends with a line to email us with any other question.
 
