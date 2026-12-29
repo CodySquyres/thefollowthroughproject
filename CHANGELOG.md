@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.48
+- Home's top block uses the same wood background as the From Cody block.
+
 ## v0.47
 - Home's header says The Follow Through Project, like the page names on the other pages.
 

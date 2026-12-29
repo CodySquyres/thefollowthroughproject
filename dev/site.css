@@ -22,7 +22,7 @@ header img{height:36px;width:auto;display:block}
 .btn.sm{min-height:44px;padding:0 20px}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
 
-.hero{position:relative;min-height:calc(100svh - 54px);display:grid;place-items:center;text-align:center;padding:48px 20px 64px;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.7) 100%),url(desk.jpg) center/cover}
+.hero{position:relative;min-height:calc(100svh - 54px);display:grid;place-items:center;text-align:center;padding:48px 20px 64px}
 .hero img{width:min(92%,640px);height:auto;display:block;margin:0 auto 28px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))}
 .tag{font-size:clamp(20px,4.6vw,27px);line-height:1.35;max-width:640px;margin:0 auto 32px;color:var(--ink)}
 .tag b{display:block;color:var(--ink);font-weight:600}
@@ -94,7 +94,6 @@ section.band{padding:72px 0}
 
 .glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at clamp(56px,calc(6vw + 48px),110px) clamp(56px,calc(5vh + 48px),110px),rgba(255,184,96,.34),rgba(255,150,70,.14) 22%,rgba(255,140,60,.04) 45%,transparent 65%);animation:gl 3.2s ease-in-out infinite}
 @keyframes gl{0%,100%{opacity:.9}30%{opacity:1}55%{opacity:.78}80%{opacity:.95}}
-.hero>div:not(.glow){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.glow{animation:none}}
 footer{background:var(--ash);padding:44px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px}
 footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
