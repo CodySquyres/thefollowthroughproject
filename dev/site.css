@@ -10,6 +10,7 @@ p{margin:0 0 16px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
 header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap,.menu .wrap{max-width:none}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
 header img{height:36px;width:auto;display:block}
 

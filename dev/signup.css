@@ -17,10 +17,10 @@ html:has(dialog[open]){overflow:hidden}
 .su-slide input,.su-slide textarea{width:100%;padding:10px 0;border:0;border-bottom:2px solid rgba(232,219,192,.45);border-radius:0;outline:0;background:none;color:#fff;font:400 clamp(20px,5vw,26px)/1.4 Barlow,sans-serif}
 .su-slide textarea{display:block;height:5.8em;resize:none}
 .su-slide input:focus,.su-slide textarea:focus{border-color:#e8dbc0}
-.su-row{display:flex;align-items:center;gap:10px;margin-top:26px}
+.su-row{display:flex;align-items:center;gap:10px;margin-top:26px;flex-direction:row-reverse;justify-content:space-between}
 .su-btn{min-height:50px;padding:0 28px;border:0;border-radius:999px;background:#e8dbc0;color:#1d140d;font:600 17px/1 Barlow,sans-serif;cursor:pointer}
 .su-btn:disabled{opacity:.6;cursor:default}
-.su-back{min-height:50px;padding:0 16px;border:0;background:none;color:#bcae98;font:400 16px/1 Barlow,sans-serif;cursor:pointer}
+.su-back{min-height:50px;margin-left:-16px;padding:0 16px;border:0;background:none;color:#bcae98;font:400 16px/1 Barlow,sans-serif;cursor:pointer}
 .su-btn:focus-visible,.su-back:focus-visible,.su-x:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .su-err{margin:16px 0 0;color:#ffc9a8}
 .su-err:empty{display:none}

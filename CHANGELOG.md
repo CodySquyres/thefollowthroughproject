@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.32
+- Forms: Next and Send sit on the right, Back on the left.
+- Header: the menu button sits at the right edge on every page, whatever the screen width.
+
 ## v0.31
 - Leave a note: the Instagram question says to copy and paste your link.
 
