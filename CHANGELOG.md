@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.12
+- The weekly call is now "Check-In", and the optional second hour is "The Deeper Level".
+
 ## v0.11
 - Header logo is now the small phoenix with FTP.
 
