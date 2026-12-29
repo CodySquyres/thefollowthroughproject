@@ -74,15 +74,16 @@ section.band{padding:72px 0}
 }
 /* How it works: each part opens on its own, with a one-line preview under its title. */
 section.parts{padding-top:0}
-.parts details{margin-top:14px;background:var(--earth);border:1px solid var(--line);border-radius:16px}
-.parts summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:16px;cursor:pointer;list-style:none}
+.parts details{border-top:1px solid var(--line)}
+.parts details:last-child{border-bottom:1px solid var(--line)}
+.parts summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;list-style:none}
 .parts summary::-webkit-details-marker{display:none}
-.parts summary::after{content:"+";flex:none;font:400 36px/1 "Bebas Neue",Barlow,sans-serif;color:var(--ink);transition:transform .2s}
+.parts summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;background:var(--terracotta);color:var(--limestone);font:400 32px/40px "Bebas Neue",Barlow,sans-serif;text-align:center;transition:transform .2s}
 .parts details[open] summary::after{transform:rotate(45deg)}
 .parts summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .parts h2{margin:0;font-size:clamp(30px,7vw,38px);line-height:1.05}
 .parts summary small{display:block;margin-top:4px;font-size:17px;line-height:1.35;color:var(--soft)}
-.inside{padding:0 20px 22px}
+.inside{padding:0 0 24px}
 .inside>p{max-width:760px;margin:0;font-size:18px;color:var(--ink)}
 .inside .monday{margin:4px 0 0}
 .ahead{list-style:none;margin:4px 0 0;padding:0}
