@@ -103,15 +103,15 @@
     const shut = () => box.close();
     box.querySelector('.su-x').addEventListener('click', shut);
     box.querySelector('.su-done .su-btn').addEventListener('click', shut);
-    box.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
 
     buttons.forEach(b => b.addEventListener('click', e => {
       e.preventDefault();
       if (at === 3) slides.slice(0, 3).forEach(s => s.reset());
       slides.slice(0, 3).forEach(s => { s.querySelector('.su-err').textContent = ''; });
-      document.documentElement.style.overflow = 'hidden';
       box.showModal();
       if (!sending) go(at === 3 ? 0 : at);
     }));
+    // The Request an invite page opens the form right away.
+    document.querySelector('[data-open]')?.click();
   }
 }

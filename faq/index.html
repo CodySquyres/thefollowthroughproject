@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | The Follow Through Project</title>
+<meta name="description" content="Quick answers about The Follow Through Project.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/signup.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/" aria-label="The Follow Through Project, home"><img src="/logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></a>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top">
+      <a href="/" aria-label="The Follow Through Project, home"><img src="/logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></a>
+      <button class="menu-btn" id="menuClose" aria-label="Close menu"><i></i><i></i></button>
+    </div>
+    <nav aria-label="Pages"><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/faq/" aria-current="page">FAQ</a></li>
+      <li><a class="btn" href="/request/">Request an invite</a></li>
+    </ul></nav>
+  </div>
+</dialog>
+
+<main>
+  <section class="top">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>FAQ</h1>
+      <p class="lead">Quick answers to common questions.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="faq">
+      <details><summary>When do we meet?</summary><p>Every Monday, 7 to 8 PM, on a video call.</p></details>
+      <details><summary>What happens on the call?</summary><p>We share wins, set one to three things we'll follow through on, and name what's in the way so the group can help.</p></details>
+      <details><summary>Do I have to stay for the second hour?</summary><p>No. Deep talk, from 8 to 9 PM, is optional. A member presents a topic and we go deeper.</p></details>
+      <details><summary>What is a Flow State Session?</summary><p>Time to work side by side, in person or online, and actually get things done. The group votes on the times each sprint.</p></details>
+      <details><summary>Do I have to use Discord?</summary><p>No. It's a tool, not a requirement. Use it as much or as little as you like.</p></details>
+      <details><summary>How long is a season?</summary><p>Three months, made of three sprints. A sprint is three weeks on, then one week off to rest and reset.</p></details>
+      <details><summary>When does it start?</summary><p>Launch night is Monday, January 25, 2027 at 7 PM. Season 1 begins Monday, February 1, 2027.</p></details>
+    </div></div>
+  </section>
+
+  <section class="band brown end">
+    <div class="wrap">
+      <h2>Want in?</h2>
+      <a class="btn join" href="/request/" role="button">Request your invite</a>
+      <p class="note joinNote"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/logo-light-text.png" alt="" width="1383" height="658">
+    <p>A group of people who want to see each other win.</p>
+    <a class="btn sm join" href="#" role="button">Request your invite</a>
+  </div>
+</footer>
+
+<script src="/menu.js"></script>
+<script src="/signup.js"></script>
+</body>
+</html>
