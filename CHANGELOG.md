@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.10
+- New Resources page: a clean book that opens itself, with soft pages you swipe and placeholder listings.
+
 ## v0.09
 - Easier to read handwriting (Patrick Hand) on the wall, letters and invite.
 
