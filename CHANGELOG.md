@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.53
+- On Home, the name in the header fades in when the big logo scrolls out of view, and out when it comes back.
+
 ## v0.52
 - The invite window sits in the middle of the screen and asks for a first name and email together, with one Submit button.
 
