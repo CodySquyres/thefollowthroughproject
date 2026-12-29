@@ -17,6 +17,8 @@
 .landing .cal div{margin-top:0}
 .landing footer{padding:18px 20px}
 .landing footer img{height:40px;margin:0 auto}
+.landing .social{margin:6px 0 0}
+.landing .mail{margin:0}
 .ask{--soft:var(--ink);padding:22px 20px;border:1px solid var(--sand);border-radius:16px;background:var(--earth)}
 .ask form{margin-top:12px;text-align:left}
 .ask label{display:block;margin-bottom:4px;font-size:15px;font-weight:600}

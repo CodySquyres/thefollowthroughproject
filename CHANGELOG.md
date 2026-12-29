@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.54
+- The footer has an email link and Instagram, TikTok and Facebook icons. The icons have no links yet, so they show only on dev (dev/footer.js).
+
 ## v0.53
 - On Home, the name in the header fades in when the big logo scrolls out of view, and out when it comes back.
 
