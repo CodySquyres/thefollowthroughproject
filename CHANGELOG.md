@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.50
+- The footer is black.
+
 ## v0.49
 - About is now part of How it works: what it is first, From Cody last. About is out of the menu.
 - The invite request opens as a small window over the page.
