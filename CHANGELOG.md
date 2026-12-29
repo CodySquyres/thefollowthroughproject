@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.14
+- Header logo is the phoenix on its own, the same on every page and in the menu.
+
 ## v0.13
 - Message wall: title moved into the header, so the wall fills the screen.
 - Smaller header logo and a slimmer header.
