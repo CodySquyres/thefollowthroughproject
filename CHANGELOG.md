@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.28
+- New From Cody text on Home and About.
+
 ## v0.27
 - The headshot is taller and shows more of the photo.
 
