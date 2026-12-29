@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.70
+- How it works is now sections that open on tap: The Check-In (open at first), Flow State Sessions, Circles, Discord and Where it's headed. Each shows a one-line preview.
+- The "What it is" and "Seasons" blocks are gone from that page. The FAQ still covers seasons and dates.
+
 ## v0.69
 - The countdown says the first meeting is a video call on Discord, under the date.
 

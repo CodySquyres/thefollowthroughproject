@@ -72,25 +72,29 @@ section.band{padding:72px 0}
   .deeper{border-top:0;border-left:1px dashed var(--line)}
   .deeper p{font-size:18px}
 }
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.card{--soft:var(--ink);background:var(--earth);border:1px solid var(--sand);border-radius:16px;padding:22px}
-.card h3{font-size:30px;color:var(--ink);margin-bottom:8px}
-.card p{margin:0;color:var(--soft);font-size:16px}
+/* How it works: each part opens on its own, with a one-line preview under its title. */
+section.parts{padding-top:0}
+.parts details{margin-top:14px;background:var(--earth);border:1px solid var(--line);border-radius:16px}
+.parts summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:16px;cursor:pointer;list-style:none}
+.parts summary::-webkit-details-marker{display:none}
+.parts summary::after{content:"+";flex:none;font:400 36px/1 "Bebas Neue",Barlow,sans-serif;color:var(--ink);transition:transform .2s}
+.parts details[open] summary::after{transform:rotate(45deg)}
+.parts summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.parts h2{margin:0;font-size:clamp(30px,7vw,38px);line-height:1.05}
+.parts summary small{display:block;margin-top:4px;font-size:17px;line-height:1.35;color:var(--soft)}
+.inside{padding:0 20px 22px}
+.inside>p{max-width:760px;margin:0;font-size:18px;color:var(--ink)}
+.inside .monday{margin:4px 0 0}
+.ahead{list-style:none;margin:4px 0 0;padding:0}
+.ahead li{position:relative;padding:0 0 24px 30px}
+.ahead li:last-child{padding-bottom:0}
+.ahead li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--sand)}
+.ahead li:not(:last-child)::after{content:"";position:absolute;left:6px;top:25px;bottom:-3px;width:2px;background:var(--sand);opacity:.5}
+.ahead h3{font-size:26px;line-height:1.1;color:var(--ink)}
+.ahead p{max-width:730px;margin:6px 0 0;font-size:18px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.parts summary::after{transition:none}}
 
-.season{margin:30px 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sprint small{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
-.bar{display:flex;gap:3px;height:38px}
-.bar i{flex:1;border-radius:6px;background:var(--sand)}
-.bar i.off{background:transparent;border:1px dashed var(--sand)}
-.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin-bottom:36px}
-.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--sand);vertical-align:-2px;margin-right:8px}
-.legend span.off::before{background:transparent;border:1px dashed var(--sand)}
-.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.date{border-radius:16px;padding:22px;background:var(--ash);border:2px solid transparent}
-.date.alt{border-color:var(--sand)}
-.date small{display:block;font-size:14px}
-.date b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin:4px 0}
-.date span{font-size:16px}
+
 
 
 footer{background:#000;padding:44px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px}
@@ -138,7 +142,6 @@ footer .btn{margin-top:10px}
 .top .lead{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.35;color:var(--ink)}
 .top.full{min-height:calc(100svh - 54px);display:grid;align-items:center;text-align:center}
 .top.full .lead{margin:20px auto 30px}
-.band .cards{margin-top:28px}
 .faq{max-width:760px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font:400 clamp(26px,6vw,32px)/1.1 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--ink);cursor:pointer;list-style:none}
