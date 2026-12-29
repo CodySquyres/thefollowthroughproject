@@ -86,12 +86,12 @@ section.parts{padding-top:0}
 .inside{padding:0 0 24px}
 .inside>p{max-width:760px;margin:0;font-size:18px;color:var(--ink)}
 .inside .monday{margin:4px 0 0}
-.ahead{list-style:none;margin:4px 0 0;padding:0}
-.ahead li{position:relative;padding:0 0 24px 30px}
+.ahead{list-style:none;margin:36px 0 0;padding:0}
+.ahead li{position:relative;padding:0 0 34px 32px}
 .ahead li:last-child{padding-bottom:0}
-.ahead li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--sand)}
-.ahead li:not(:last-child)::after{content:"";position:absolute;left:6px;top:25px;bottom:-3px;width:2px;background:var(--sand);opacity:.5}
-.ahead h3{font-size:26px;line-height:1.1;color:var(--ink)}
+.ahead li::before{content:"";position:absolute;left:0;top:clamp(9px,2.1vw,13px);width:14px;height:14px;border-radius:50%;background:var(--sand)}
+.ahead li:not(:last-child)::after{content:"";position:absolute;left:6px;top:32px;bottom:-4px;width:2px;background:var(--sand);opacity:.5}
+.ahead h2{font-size:clamp(30px,7vw,38px);line-height:1.1;color:var(--ink)}
 .ahead p{max-width:730px;margin:6px 0 0;font-size:18px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.parts summary::after{transition:none}}
 
@@ -210,7 +210,25 @@ footer .btn{margin-top:10px}
 .bigslip button:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){.bigslip[open],.intro[open]{animation:none}.slip{transition:none}}
 
-/* Resources book */
+/* Resources: pick one */
+.plain{background:#000}
+.hub{min-height:calc(100svh - 54px);padding:36px 0 56px;background:var(--deep)}
+.hub .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.tile{display:block;padding-bottom:20px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--ash);text-decoration:none;transition:border-color .2s}
+.tile:hover{border-color:var(--sand)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tile h2{margin:18px 20px 4px;font-size:clamp(30px,7vw,38px)}
+.tile p{margin:0 20px;color:var(--soft)}
+.pic{position:relative;display:grid;place-items:center;height:240px;overflow:hidden;background:linear-gradient(rgba(10,8,4,.35),rgba(10,8,4,.35)),url(desk.jpg) center/900px auto}
+.minibook{position:relative;display:grid;place-items:center;width:136px;height:190px;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 5%,rgba(255,255,255,.07) 6%,rgba(255,255,255,0) 8%),linear-gradient(135deg,#6b4a33,#452e1f);box-shadow:0 14px 28px rgba(0,0,0,.6)}
+.minibook img{position:absolute;width:82px;height:auto;opacity:.28}
+.minibook b{position:relative;padding:0 14px;font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:.05em;text-align:center}
+.pic i{position:absolute;top:50%;left:50%;width:104px;height:112px;margin:-56px 0 0 -52px;border-radius:3px;background:repeating-linear-gradient(transparent 0 17px,rgba(42,28,19,.3) 17px 18px) 14px 26px/76px 60px no-repeat,url(paper.png),#fdfcf9;box-shadow:0 10px 20px rgba(0,0,0,.6)}
+.pic i:nth-child(1){transform:translate(-88px,-14px) rotate(-7deg)}
+.pic i:nth-child(2){transform:translate(86px,-20px) rotate(6deg);background-color:#e9dcc0}
+.pic i:nth-child(3){transform:translate(2px,24px) rotate(-2deg)}
+
+/* Preferred Services book */
 .hush{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bookpage{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 .bookpage main{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%),url(desk.jpg) center/cover}
@@ -261,7 +279,7 @@ footer .btn{margin-top:10px}
 .cover{inset:-9px -9px -9px 0;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 5%,rgba(255,255,255,.07) 6%,rgba(255,255,255,0) 8%),linear-gradient(135deg,#6b4a33,#452e1f);box-shadow:0 22px 44px rgba(0,0,0,.6)}
 .coverbtn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);width:100%;border:0;background:none;color:var(--ink);cursor:pointer}
 .coverbtn img{position:absolute;top:50%;left:50%;width:calc(var(--u)*21);height:auto;transform:translate(-50%,-50%);opacity:.28}
-.coverbtn b{position:relative;font:400 calc(var(--u)*6.4)/1 "Bebas Neue",sans-serif;letter-spacing:.05em}
+.coverbtn b{position:relative;max-width:80%;text-align:center;font:400 calc(var(--u)*6.4)/1 "Bebas Neue",sans-serif;letter-spacing:.05em}
 .coverbtn:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
 
 .bookbar{position:relative;display:flex;justify-content:center;gap:8px;padding:4px 12px calc(12px + env(safe-area-inset-bottom))}

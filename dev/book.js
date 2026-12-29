@@ -31,8 +31,8 @@
       const el = make('div', 'face cover');
       const open = make('button', 'coverbtn');
       const seal = make('img'); seal.src = '../seal-phoenix.png'; seal.alt = '';
-      open.append(seal, make('b', '', 'Resources'));
-      open.setAttribute('aria-label', 'Open the resources book');
+      open.append(seal, make('b', '', 'Preferred Services'));
+      open.setAttribute('aria-label', 'Open the preferred services book');
       open.dataset.go = 1;
       el.append(open);
       return el;
