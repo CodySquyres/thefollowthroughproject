@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#000;--brown:#2a1c13;--earth:#5e412d;--cream:#e8dbc0;--ink:#fff;--soft:#c8c8c8;--line:rgba(232,219,192,.16)}
+:root{color-scheme:dark;--bg:#000;--brown:#2a1c13;--earth:#5e412d;--cream:#e8dbc0;--ink:#ececec;--soft:#c8c8c8;--line:rgba(232,219,192,.16)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -162,7 +162,7 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .ig svg{display:block;width:100%;height:100%}
 .ig:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
 .slip::before,.bigslip::before{content:"";position:absolute;top:7px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf4e4,#c9a873 50%,#7d5f36);box-shadow:0 3px 4px rgba(0,0,0,.5)}
-.slip.dark{color:#fff}
+.slip.dark{color:#ececec}
 /* Every note is the same size. Safari can't clamp lines on a button, so the span inside does it, with a height limit behind it. */
 .slip button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:inherit}
 .slip button span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;max-height:4.8em;overflow:hidden;font:400 23px/1.2 "Patrick Hand",cursive;overflow-wrap:anywhere;white-space:pre-line}

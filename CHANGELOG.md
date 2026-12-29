@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.41
+- Text is a soft neutral off-white instead of pure white.
+
 ## v0.40
 - Text is white instead of cream on every page. Buttons keep their color.
 - The version number shows only on dev. Removed from tester and live (their v0.39 is otherwise the same).
