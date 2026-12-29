@@ -68,7 +68,6 @@ button{font:inherit}
 .gone .stage{display:none}
 .glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at clamp(56px,calc(6vw + 48px),110px) clamp(56px,calc(5vh + 48px),110px),rgba(255,184,96,.34),rgba(255,150,70,.14) 22%,rgba(255,140,60,.04) 45%,transparent 65%);animation:gl 3.2s ease-in-out infinite}
 @keyframes gl{0%,100%{opacity:.9}30%{opacity:1}55%{opacity:.78}80%{opacity:.95}}
-.reset *{transition:none!important}
 
 .letter{display:none;position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:32px 16px 40px;opacity:0;transition:opacity .5s ease}
 .show .letter{display:block}
@@ -104,7 +103,7 @@ h2{font:400 32px/1.05 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;margin
 .btn[aria-disabled=true]{background:#c9d2d0;color:#3d4b49;cursor:default}
 .cta small{font-size:14px;color:var(--soft)}
 .sign{font:600 46px/1 Caveat,cursive;margin:6px 0 0}
-.again{display:block;margin:26px auto 0;border:0;background:none;color:#fff;opacity:.8;text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
+.again{display:flex;align-items:center;width:fit-content;margin:26px auto 0;color:#fff;opacity:.8;text-decoration:underline;min-height:44px;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .ver{font-size:12px;opacity:.5;text-align:center;margin:14px 0 0}
 </style>
@@ -175,8 +174,8 @@ h2{font:400 32px/1.05 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;margin
     <p>See you there,</p>
     <p class="sign">Cody</p>
   </article>
-  <button class="again" id="again">Close the envelope</button>
-  <p class="ver">Dev v0.03</p>
+  <a class="again" href="../">Close the envelope</a>
+  <p class="ver">Dev v0.04</p>
 </section>
 
 <script>
@@ -239,17 +238,6 @@ h2{font:400 32px/1.05 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;margin
     at(2550, () => add('gone'));
   };
   const next = () => (step === 0 ? turn() : open());
-  const close = () => {
-    timers.forEach(clearTimeout); timers = [];
-    step = 0;
-    root.className = 'reset';
-    $('peek').style.transform = '';
-    setHint('right', 'Swipe right');
-    void root.offsetWidth;
-    root.className = '';
-    scrollTo(0, 0);
-    $('env').focus({ preventScroll: true });
-  };
 
   const stage = $('stage');
   stage.addEventListener('pointerdown', e => { if (!e.isPrimary) return; down = true; sx = e.clientX; sy = e.clientY; });
@@ -263,7 +251,6 @@ h2{font:400 32px/1.05 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;margin
     else if (step === 1 && dy < 0 && ay > ax) open();
   });
   stage.addEventListener('click', () => { if (!swiped) next(); });
-  $('again').addEventListener('click', close);
   addEventListener('hashchange', readHash);
   readHash();
 }

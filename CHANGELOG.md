@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.04
+- Closing the invite letter goes to the homepage.
+
 ## v0.03
 - Message wall: scroll around, tap a note to open it, leave a message. Notes show only once approved in the Sheet.
 - On dev and tester, the forms open in preview until the Sheet is connected. Nothing is saved.
