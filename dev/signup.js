@@ -100,7 +100,6 @@
       n.textContent = n.id ? 'Keep an eye out. The invite request form is on its way.' : 'The invite request form is on its way.';
     });
   } else {
-    notes.forEach(n => { n.textContent = 'It only takes a minute.'; });
     const open = inviteWindow();
     buttons.forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
     // The Request an invite page opens the form right away.

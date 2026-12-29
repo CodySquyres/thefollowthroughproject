@@ -21,6 +21,7 @@ header img{height:36px;width:auto;display:block}
 .btn[aria-disabled=true]{background:rgba(103,96,59,.25);color:var(--ink);cursor:default}
 .btn.sm{min-height:44px;padding:0 20px}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
+.note:empty{display:none}
 
 .hero{position:relative;min-height:calc(100svh - 54px);display:grid;place-items:center;text-align:center;padding:48px 20px 64px}
 .hero img{width:min(92%,640px);height:auto;display:block;margin:0 auto 28px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))}
