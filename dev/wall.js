@@ -31,7 +31,7 @@
     ["I ran a mile without stopping. A whole mile.", "Joy"],
     ["If you're reading this, go drink some water and send that text.", "Olive"],
     ["I want to be someone who finishes things. Starting with this note.", "Ben"]
-  ].map(([message, name]) => ({ message, name, sample: true }));
+  ].map(([message, name]) => ({ message, name }));
   const PAPERS = ['#fdfcf9', '#e8dbc0', '#f1ede6', '#d9c3a0', '#6c4b34'];
 
   const wall = document.getElementById('wall');
@@ -49,7 +49,6 @@
     const from = document.createElement('small');
     from.textContent = note.name || 'Anonymous';
     el.append(from);
-    if (note.sample) { const mark = document.createElement('em'); mark.textContent = 'Sample'; el.append(mark); }
   };
   const paper = (el, i) => {
     const c = PAPERS[(i * 7 + (i >> 2)) % PAPERS.length];
@@ -75,6 +74,111 @@
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) big.close();
   } });
 
+  // The wall moves like a map: x and y are where its corner sits, and 1 is the closest zoom.
+  let x = 0, y = 0, zoom = 1, glide = 0;
+  const draw = () => {
+    x = Math.min(0, Math.max(wall.clientWidth - plane.offsetWidth * zoom, x));
+    y = Math.min(0, Math.max(wall.clientHeight - plane.offsetHeight * zoom, y));
+    plane.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${zoom})`;
+  };
+  // Zooms around a point, so whatever is under the fingers stays there. The wood always fills the screen.
+  const zoomTo = (next, px, py) => {
+    const cover = Math.max(wall.clientWidth / plane.offsetWidth, wall.clientHeight / plane.offsetHeight);
+    next = Math.min(1, Math.max(0.25, cover, next));
+    x = px - (px - x) * next / zoom;
+    y = py - (py - y) * next / zoom;
+    zoom = next;
+  };
+  const stopGlide = () => { cancelAnimationFrame(glide); };
+  const startGlide = (vx, vy) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let last = performance.now();
+    const step = now => {
+      const ms = Math.min(now - last, 40); last = now;
+      x += vx * ms; y += vy * ms;
+      const drop = Math.exp(-ms / 325);
+      vx *= drop; vy *= drop;
+      draw();
+      if (Math.hypot(vx, vy) > 0.02) glide = requestAnimationFrame(step);
+    };
+    glide = requestAnimationFrame(step);
+  };
+
+  const fingers = new Map();
+  let moved = false, trail = [], grip = null;
+  // The middle of the fingers, and how far apart they are.
+  const hold = () => {
+    const p = [...fingers.values()], box = wall.getBoundingClientRect();
+    const mx = p.reduce((n, f) => n + f[0], 0) / p.length - box.left, my = p.reduce((n, f) => n + f[1], 0) / p.length - box.top;
+    return { mx, my, apart: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 };
+  };
+  wall.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    stopGlide();
+    if (!fingers.size) moved = false;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size > 1) moved = true;
+    grip = hold(); trail = [];
+  });
+  addEventListener('pointermove', e => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const now = hold(), dx = now.mx - grip.mx, dy = now.my - grip.my;
+    if (!moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      moved = true; grip = now;
+      wall.classList.add('drag');
+      return;
+    }
+    x += dx; y += dy;
+    if (grip.apart && now.apart) zoomTo(zoom * now.apart / grip.apart, now.mx, now.my);
+    grip = now;
+    draw();
+    trail.push([performance.now(), dx, dy]);
+  });
+  const lift = e => {
+    if (!fingers.delete(e.pointerId)) return;
+    if (fingers.size) { grip = hold(); trail = []; return; }
+    wall.classList.remove('drag');
+    const now = performance.now(), recent = trail.filter(t => now - t[0] < 90);
+    if (e.type === 'pointerup' && recent.length > 1) {
+      const ms = Math.max(now - recent[0][0], 16);
+      startGlide(recent.reduce((n, t) => n + t[1], 0) / ms, recent.reduce((n, t) => n + t[2], 0) / ms);
+    }
+  };
+  addEventListener('pointerup', lift);
+  addEventListener('pointercancel', lift);
+  // A drag that ends on a note should not open it. Keyboard presses (detail 0) always do.
+  wall.addEventListener('click', e => { if (moved && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
+  wall.addEventListener('dragstart', e => e.preventDefault());
+
+  // Trackpad and mouse wheel: scroll to move, pinch or Ctrl + scroll to zoom.
+  wall.addEventListener('wheel', e => {
+    e.preventDefault();
+    stopGlide();
+    const box = wall.getBoundingClientRect();
+    if (e.ctrlKey) zoomTo(zoom * Math.exp(-e.deltaY / 200), e.clientX - box.left, e.clientY - box.top);
+    else { x -= e.deltaX; y -= e.deltaY; }
+    draw();
+  }, { passive: false });
+  // Keyboard: arrows move, + and - zoom, and Tab brings each note into view.
+  wall.addEventListener('keydown', e => {
+    const go = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
+    const size = { '+': 1.2, '=': 1.2, '-': 1 / 1.2 }[e.key];
+    if (e.ctrlKey || e.metaKey || !(go || size)) return;
+    e.preventDefault();
+    stopGlide();
+    if (go) { x += go[0]; y += go[1]; } else zoomTo(zoom * size, wall.clientWidth / 2, wall.clientHeight / 2);
+    draw();
+  });
+  wall.addEventListener('focusin', e => {
+    wall.scrollTo(0, 0);
+    if (e.target === wall || !e.target.matches(':focus-visible')) return;
+    x = wall.clientWidth / 2 - (e.target.offsetLeft + e.target.offsetWidth / 2) * zoom;
+    y = wall.clientHeight / 2 - (e.target.offsetTop + e.target.offsetHeight / 2) * zoom;
+    draw();
+  });
+
   // Notes fill a loose grid from the middle outward, so the newest ones greet you first.
   const layout = () => {
     const w = innerWidth < 700 ? 180 : 230, cw = w + 44, ch = w + 34, edge = 110;
@@ -99,30 +203,17 @@
       slip.addEventListener('click', () => show(i));
       return slip;
     }));
-    wall.scrollTo((plane.offsetWidth - wall.clientWidth) / 2, (plane.offsetHeight - wall.clientHeight) / 2);
+    zoom = 1;
+    x = (wall.clientWidth - plane.offsetWidth) / 2;
+    y = (wall.clientHeight - plane.offsetHeight) / 2;
+    draw();
   };
   let width = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; layout(); } });
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; stopGlide(); layout(); } else { zoomTo(zoom, 0, 0); draw(); } });
 
-  // Touch uses the browser's own scrolling. A mouse can drag the wall.
-  let from = null, moved = false;
-  wall.addEventListener('pointerdown', e => {
-    moved = false;
-    if (e.pointerType === 'mouse' && e.button === 0) from = [e.clientX, e.clientY, wall.scrollLeft, wall.scrollTop];
-  });
-  addEventListener('pointermove', e => {
-    if (!from) return;
-    const dx = e.clientX - from[0], dy = e.clientY - from[1];
-    if (!moved && Math.hypot(dx, dy) < 6) return;
-    moved = true;
-    wall.classList.add('drag');
-    wall.scrollTo(from[2] - dx, from[3] - dy);
-  });
-  addEventListener('pointerup', () => { from = null; wall.classList.remove('drag'); });
-  wall.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 
   const load = async () => {
-    if (PREVIEW) { notes = SAMPLES; status.textContent = 'Drag around. Tap a note to open it.'; layout(); return; }
+    if (PREVIEW) { notes = SAMPLES; status.textContent = 'Drag around, pinch to zoom, tap to open.'; layout(); return; }
     layout();
     if (!SHEET_URL) { status.textContent = 'The wall opens soon.'; return; }
     status.textContent = 'Loading notes';
@@ -130,7 +221,7 @@
       const answer = await (await fetch(SHEET_URL + '?messages=1')).json();
       if (!answer.ok) throw new Error('not loaded');
       notes = answer.messages;
-      status.textContent = notes.length ? 'Drag around. Tap a note to open it.' : 'No notes yet. Leave the first one.';
+      status.textContent = notes.length ? 'Drag around, pinch to zoom, tap to open.' : 'No notes yet. Leave the first one.';
       layout();
     } catch {
       status.textContent = "The notes didn't load. Please refresh the page.";
