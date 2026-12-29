@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.25
+- Cody's photo on Home and About, with the line about serving on both.
+
 ## v0.24
 - Home: a line from Cody about serving replaces the placeholder text.
 
