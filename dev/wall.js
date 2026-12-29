@@ -277,7 +277,7 @@
       questions: [
         { name: 'message', ask: "What would you say to someone who's trying?", max: 280, long: true, missing: 'Please write a note first.' },
         { name: 'name', ask: "What's your first name?", max: 80, fill: 'given-name' },
-        { name: 'instagram', ask: 'Copy your Instagram link and paste it here', max: 200, tidy: instagram, wrong: 'Please paste the link to your Instagram profile, or type your Instagram name.' }
+        { name: 'instagram', ask: 'Want to tag your Instagram?', hint: 'Optional. Copy your Instagram account link and paste it here.', max: 200, tidy: instagram, wrong: 'Please paste the link to your Instagram profile, or type your Instagram name.' }
       ],
       thanks: () => 'Thank you',
       after: "Someone needed that. Your note will appear once it's reviewed."

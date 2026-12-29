@@ -19,7 +19,7 @@ function slideForm({ label, type, questions, thanks, after }) {
       : `<input id="${id}" name="${q.name}" type="${q.email ? 'email' : 'text'}" maxlength="${q.max}" autocomplete="${q.fill || 'off'}"${q.tidy ? ' autocapitalize="none" autocorrect="off" spellcheck="false"' : ''} enterkeyhint="${i === last - 1 ? 'send' : 'next'}">`;
     return `
       <form class="su-slide" novalidate><div class="su-in">
-        <label class="su-q" for="${id}">${q.ask}${q.missing ? '' : '<small>Optional</small>'}</label>
+        <label class="su-q" for="${id}">${q.ask}${q.missing ? '' : `<small>${q.hint || 'Optional'}</small>`}</label>
         ${input}
         <p class="su-err" role="alert"></p>
         <div class="su-row"><button class="su-btn">${i === last - 1 ? 'Send' : 'Next'}</button>${i ? '<button type="button" class="su-back">Back</button>' : ''}</div>
