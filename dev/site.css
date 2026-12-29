@@ -61,16 +61,6 @@ section.band{padding:72px 0}
 .date b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin:4px 0}
 .date span{font-size:16px}
 
-.invite{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.72) 100%),url(desk.jpg) center/cover;text-align:center}
-.invite .lead{margin:16px auto 34px}
-.env{position:relative;display:block;width:min(86vw,420px);aspect-ratio:1.55;margin:0 auto 34px;border-radius:6px;background:url(paper.png),linear-gradient(160deg,#6c4b34,#4f3524);box-shadow:0 2px 3px rgba(0,0,0,.6),0 34px 50px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1);color:#f3e8da;text-decoration:none;transform:rotate(-3deg);transition:transform .3s ease}
-.env:hover,.env:focus-visible{transform:rotate(0) translateY(-4px)}
-.env:focus-visible{outline:3px solid var(--cream);outline-offset:8px}
-.env b{position:absolute;left:0;right:0;top:44%;text-align:center;font:400 clamp(42px,11vw,56px)/1 "Patrick Hand",cursive}
-.stamp{position:absolute;top:8%;right:5%;width:clamp(40px,11vw,54px);height:clamp(48px,13.2vw,64px);background:#e8dbc0;border-radius:2px;outline:2px dotted #e8dbc0;outline-offset:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
-.stamp img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
-.ret{position:absolute;top:9%;left:6%;font-size:clamp(10px,2.7vw,12px);line-height:1.35;color:#dccbb2;text-align:left;font-weight:600;letter-spacing:.02em}
-@media(prefers-reduced-motion:reduce){.env{transition:none}}
 
 .glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at clamp(56px,calc(6vw + 48px),110px) clamp(56px,calc(5vh + 48px),110px),rgba(255,184,96,.34),rgba(255,150,70,.14) 22%,rgba(255,140,60,.04) 45%,transparent 65%);animation:gl 3.2s ease-in-out infinite}
 @keyframes gl{0%,100%{opacity:.9}30%{opacity:1}55%{opacity:.78}80%{opacity:.95}}
@@ -125,7 +115,7 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .faq p{color:var(--soft);font-size:18px;margin:0 0 22px}
 .ver{font-size:12px;opacity:.5;text-align:center;margin:14px 0 0}
 
-/* Words of encouragement */
+/* Encouragement wall */
 .wallpage{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 .wallpage main{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .wall{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;background:#1d140d}

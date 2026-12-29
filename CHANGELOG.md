@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.18
+- The wall is named "Encouragement" in the menu and header.
+- The invite is unlisted: nothing on the site links to it, and it stays out of search results.
+
 ## v0.17
 - The wall is now "Words of Encouragement", with a first-visit pop-up and a ? button that reopens it.
 - Every page except Home shows its name in the header.

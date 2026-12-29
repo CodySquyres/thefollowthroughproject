@@ -13,3 +13,6 @@
 /test/*
   X-Robots-Tag: noindex
   Cache-Control: no-cache
+
+/invite/*
+  X-Robots-Tag: noindex, nofollow
