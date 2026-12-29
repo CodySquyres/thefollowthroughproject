@@ -48,10 +48,5 @@
     nav.append(more);
   }
 
-  const logo = document.querySelector('footer img');
-  if (logo) {
-    logo.after(icons());
-    const box = logo.parentElement, version = box.querySelector('.ver');
-    version ? version.before(email()) : box.append(email());
-  }
+  document.querySelector('footer img')?.after(icons(), email());
 }

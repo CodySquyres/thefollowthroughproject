@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.63
+- Footers no longer have the tagline. The order is now logo, social icons, email, then the invite button.
+- The white line in the menu is twice as long.
+
 ## v0.62
 - Discord is now required: How it works, the FAQ and the invite letter say members need it to take part.
 

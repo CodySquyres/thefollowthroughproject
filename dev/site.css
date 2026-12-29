@@ -95,11 +95,12 @@ section.band{padding:72px 0}
 
 footer{background:#000;padding:44px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px}
 footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
-.social{display:flex;justify-content:center;gap:4px;margin:0 0 10px}
+.social{display:flex;justify-content:center;gap:4px}
 .social:empty{display:none}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}
 .social svg{display:block;width:22px;height:22px}
-.mail{margin:12px 0 0}
+.mail{margin:0}
+footer .btn{margin-top:14px}
 .mail a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-underline-offset:4px}
 .social a:focus-visible,.mail a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
@@ -129,9 +130,8 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .menu li a:hover,.menu li a[aria-current]{color:var(--sand);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 /* Under the pages: a short line, the social icons, then the email. */
 .menu-more{padding-bottom:40px;text-align:right;animation:drop .5s .48s ease backwards}
-.menu-more::before{content:"";display:block;width:64px;height:2px;margin:0 0 18px auto;background:#fff}
+.menu-more::before{content:"";display:block;width:128px;height:2px;margin:0 0 18px auto;background:#fff}
 .menu-more .social{justify-content:flex-end;margin:0 -11px 0 0}
-.menu-more .mail{margin:0}
 @media(prefers-reduced-motion:reduce){.menu,.menu.closing,.menu li,.menu-more{animation:none!important}.menu-btn i{transition:none}}
 
 .top{position:relative;padding:clamp(44px,9vh,90px) 0}
