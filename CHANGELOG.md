@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.65
+- Tighter spacing between the line, social icons and email in the menu, and between the logo, icons, email and button in the footer.
+
 ## v0.64
 - FAQ: the cost question comes first, then "What do I need?" with the Discord answer. The separate Discord question and the "Want in?" block are gone.
 
