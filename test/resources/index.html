@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resources | The Follow Through Project</title>
+<meta name="description" content="The Follow Through Project resources book.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Patrick+Hand&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../signup.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="bookpage">
+<header>
+  <div class="wrap">
+    <a href="../" aria-label="The Follow Through Project, home"><img src="../phoenix-mark.png" alt="The Follow Through Project" width="159" height="224"></a>
+    <h1 class="pagename">Resources</h1>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top">
+      <button class="menu-btn" id="menuClose" aria-label="Close menu"><i></i><i></i></button>
+    </div>
+    <nav aria-label="Pages"><ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../how-it-works/">How it works</a></li>
+      <li><a href="../about/">About</a></li>
+      <li><a href="../faq/">FAQ</a></li>
+      <li><a href="../wall/">Encouragement</a></li>
+      <li><a href="../resources/" aria-current="page">Resources</a></li>
+      <li><a class="btn" href="../request/">Request an invite</a></li>
+    </ul></nav>
+  </div>
+</dialog>
+
+<main>
+  <p class="hush" id="bookStatus" role="status"></p>
+  <div class="stage" id="stage">
+    <div class="book" id="book">
+      <div class="board" id="board"></div>
+      <div class="flat" id="right"></div>
+      <div class="flat" id="left"></div>
+    </div>
+  </div>
+  <nav class="bookbar" aria-label="Book">
+    <button id="toContents">Contents</button>
+    <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="close">Close book</button>
+  </nav>
+  <p class="ver">Tester v0.39</p>
+</main>
+
+<script src="../menu.js"></script>
+<script src="../book.js"></script>
+</body>
+</html>
