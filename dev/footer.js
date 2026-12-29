@@ -3,9 +3,9 @@
 {
   const EMAIL = 'thefollowthroughproject@gmail.com';
   const SOCIAL = {
-    Instagram: '',
-    TikTok: '',
-    Facebook: ''
+    Instagram: 'https://www.instagram.com/thefollowthroughproject',
+    TikTok: 'https://www.tiktok.com/@thefollowthroughproject',
+    Facebook: 'https://www.facebook.com/profile.php?id=61555331112846'
   };
 
   const ICONS = {
