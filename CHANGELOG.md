@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.67
+- FAQ: new question "Do I need to live nearby?", and the Check-In time now says Pacific.
+
 ## v0.66
 - "Request an invite" is now "Request your invite" everywhere: Home's first step, the landing form's heading and the invite page's name.
 
