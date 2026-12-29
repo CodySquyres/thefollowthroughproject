@@ -24,5 +24,6 @@
 .ask .error{margin:0 0 14px;color:#ffc9a8}
 .ask .error:empty{display:none}
 .ask p{margin:10px 0 0;font-size:18px}
+.ask .cost{margin-top:10px;font-size:15px;text-align:center;color:var(--soft)}
 .ask h2{outline:0;overflow-wrap:anywhere}
 .landing .ver{margin:0;padding:0 0 16px;text-align:center}

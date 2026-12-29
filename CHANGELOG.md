@@ -4,6 +4,10 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.38
+- Landing page: "No cost to join." under the button.
+- FAQ: added "Does it cost anything?"
+
 ## v0.37
 - Home: removed the "For anyone working toward something" line.
 
