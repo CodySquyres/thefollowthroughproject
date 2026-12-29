@@ -139,8 +139,6 @@ footer .btn{margin-top:14px}
 .top.full{min-height:calc(100svh - 54px);display:grid;align-items:center;text-align:center}
 .top.full .lead{margin:20px auto 30px}
 .band .cards{margin-top:28px}
-.end{text-align:center}
-.end .btn{margin-top:22px}
 .faq{max-width:760px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font:400 clamp(26px,6vw,32px)/1.1 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--ink);cursor:pointer;list-style:none}
