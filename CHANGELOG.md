@@ -4,6 +4,11 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.49
+- About is now part of How it works: what it is first, From Cody last. About is out of the menu.
+- The invite request opens as a small window over the page.
+- How it works, FAQ and Request an invite have the same wood at the top as the From Cody block.
+
 ## v0.48
 - Home's top block uses the same wood background as the From Cody block.
 

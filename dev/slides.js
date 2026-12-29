@@ -6,11 +6,11 @@ const SITE = new URL('.', document.currentScript.src);
 const TESTING = /\/(dev|test)\/$/.test(SITE.pathname);
 const PREVIEW = !SHEET_URL && TESTING;
 
-// A full-screen form that asks one question per slide. Returns a function that opens it.
-function slideForm({ label, type, questions, thanks, after }) {
+// A form that asks one question per slide, full screen or as a small window. Returns a function that opens it.
+function slideForm({ label, type, small, questions, thanks, after }) {
   const last = questions.length;
   const box = document.createElement('dialog');
-  box.className = 'su';
+  box.className = small ? 'su su-win' : 'su';
   box.setAttribute('aria-label', label);
   const slide = (q, i) => {
     const id = `su-${type}-${q.name}`;
@@ -27,6 +27,7 @@ function slideForm({ label, type, questions, thanks, after }) {
   };
   box.innerHTML = `
     <div class="su-top">
+      ${small ? `<p class="su-name">${label}</p>` : ''}
       <div class="su-meter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${last}"><i></i></div>
       <button type="button" class="su-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>

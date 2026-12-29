@@ -16,6 +16,7 @@
     const open = slideForm({
       label: 'Request your invite',
       type: 'signup',
+      small: true,
       questions: [
         { name: 'name', ask: "What's your first name?", max: 80, fill: 'given-name', missing: 'Please add your first name.' },
         { name: 'email', ask: "What's your email?", max: 254, email: true, fill: 'email', missing: 'Please check your email address.' },

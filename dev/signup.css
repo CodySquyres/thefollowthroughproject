@@ -30,3 +30,20 @@ html:has(dialog[open]){overflow:hidden}
 .su-done p{margin:0 0 28px;font-size:19px}
 @media(prefers-reduced-motion:reduce){.su,.su *{animation:none!important;transition:none!important}}
 .su-count{margin:8px 0 0;text-align:right;font-size:14px;color:#c8c8c8}
+
+/* The invite request opens as a small window over the page. On phones it sits high, so the keyboard doesn't cover it. */
+.su-win{inset:0;width:min(calc(100% - 32px),460px);height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:max(16px,11vh) auto auto;border:1px solid #aba290;border-radius:16px;background:#43382c;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.su-win::backdrop{background:rgba(0,0,0,.66)}
+.su-win .su-top{flex-wrap:wrap;gap:0;padding:0;background:#21201f}
+.su-win .su-name{flex:1;margin:0;padding-left:20px;font:400 24px/1 "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em}
+.su-win .su-x{width:52px;height:52px}
+.su-win .su-x:focus-visible{outline-offset:-6px}
+.su-win .su-meter{order:1;flex:0 0 100%;height:6px;border-radius:0}
+.su-win .su-meter i{border-radius:0}
+.su-win .su-track{min-height:0}
+.su-win .su-slide{padding:26px 20px 24px}
+.su-win .su-q{margin-bottom:14px;font-size:34px}
+.su-win .su-q small,.su-win .su-back{color:#ececec}
+.su-win .su-done img{width:64px;margin-bottom:14px}
+.su-win .su-done p{margin-bottom:20px;font-size:18px}
+@media(min-width:700px){.su-win{margin:auto}}
