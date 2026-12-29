@@ -20,6 +20,19 @@
   <h1><img src="../logo-light-text.png" alt="The Follow Through Project" width="1383" height="658"></h1>
   <p class="tag"><b>An accountability group of people who want to see each other win.</b>We help each other follow through on everything between a task and a dream.</p>
 
+  <section class="ask" id="ask">
+    <h2>Request an invite</h2>
+    <form id="invite" novalidate>
+      <label for="name">First name</label>
+      <input id="name" name="name" type="text" maxlength="80" autocomplete="given-name" aria-describedby="error">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="error">
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn">Request your invite</button>
+      <p class="cost">No cost to join.</p>
+    </form>
+  </section>
+
   <section class="count" id="countdown">
     <h2 id="countTitle">First Meeting</h2>
     <div class="clock" id="clock" role="timer" hidden>
@@ -37,21 +50,8 @@
       </div>
     </details>
   </section>
-
-  <section class="ask" id="ask">
-    <h2>Request an invite</h2>
-    <form id="invite" novalidate>
-      <label for="name">First name</label>
-      <input id="name" name="name" type="text" maxlength="80" autocomplete="given-name" aria-describedby="error">
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="error">
-      <p class="error" id="error" role="alert"></p>
-      <button class="btn">Request your invite</button>
-      <p class="cost">No cost to join.</p>
-    </form>
-  </section>
 </main>
-<p class="ver">Dev v0.38</p>
+<p class="ver">Dev v0.39</p>
 
 <script src="../countdown.js"></script>
 <script src="../slides.js"></script>
