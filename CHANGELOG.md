@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.36
+- New tagline on the landing page, Home and the footer: "An accountability group of people who want to see each other win."
+
 ## v0.35
 - Menu: the links line up on the right, and the phoenix in the corner is hidden while it's open.
 
