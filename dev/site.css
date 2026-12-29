@@ -180,10 +180,10 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .flat::after{content:"";position:absolute;inset:0;background:#2a1c13;opacity:var(--shadow);pointer-events:none}
 #right[data-n="0"]::after{display:none}
 #left{transform:translateX(-100%)}
-#left::before,.board{content:"";position:absolute;inset:-7px -7px -7px 0;border-radius:3px 9px 9px 3px;background:#2a1c13;box-shadow:0 22px 44px rgba(0,0,0,.7)}
-#left::before{inset:-7px 0 -7px -7px;border-radius:9px 3px 3px 9px}
+#left::before,.board{content:"";position:absolute;inset:-9px -9px -9px 0;border-radius:3px 9px 9px 3px;background:#6b4a33;box-shadow:0 22px 44px rgba(0,0,0,.7)}
+#left::before{inset:-9px 0 -9px -9px;border-radius:9px 3px 3px 9px}
 .board{transform:translateZ(-.6px)}
-.board::after{content:"";position:absolute;inset:7px 2px 4px 0;background:repeating-linear-gradient(90deg,#efe9dc 0 1px,#cfc6b4 1px 2px);border-radius:0 3px 3px 0}
+.board::after{content:"";position:absolute;inset:9px 4px 5px 0;background:repeating-linear-gradient(90deg,#efe9dc 0 1px,#cfc6b4 1px 2px);border-radius:0 3px 3px 0}
 .sheet{pointer-events:none}
 .strip{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%;will-change:transform}
 .cut{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -199,7 +199,7 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .verso{align-items:center;justify-content:center;text-align:center;background:linear-gradient(270deg,rgba(42,28,19,.2),rgba(42,28,19,.05) 4%,rgba(42,28,19,0) 11%),#fcfaf5}
 .paper h2{font-size:calc(var(--u)*4.6);color:#2a1c13;line-height:1}
 .ruled::after{content:"";position:absolute;inset:14% 9% 9% 11%;background:repeating-linear-gradient(transparent 0 calc(var(--u)*2.9 - 1px),rgba(94,65,45,.18) calc(var(--u)*2.9 - 1px) calc(var(--u)*2.9))}
-.paper .foot{margin:auto 0 0;padding-top:4px;text-align:center;font:400 calc(var(--u)*1.5)/1.2 Barlow,sans-serif;color:#6b5240}
+.paper .foot{margin:auto 0 0;padding-top:4px;text-align:center;font:400 max(12px,calc(var(--u)*1.5))/1.2 Barlow,sans-serif;color:#6b5240}
 .toc,.list{list-style:none;margin:calc(var(--u)*1.4) 0 0;padding:0}
 .toc button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:44px;height:calc(var(--u)*5.6);align-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:600 calc(var(--u)*2.35)/1.1 Barlow,sans-serif}
 .toc i{flex:1;border-bottom:1px solid rgba(94,65,45,.22)}
@@ -214,10 +214,10 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .list li{padding:calc(var(--u)*.62) 0;border-bottom:1px solid rgba(94,65,45,.18)}
 .list li:last-child{border:0}
 .list b{display:block;font:600 calc(var(--u)*2)/1.2 Barlow,sans-serif}
-.list span{display:block;font-size:calc(var(--u)*1.6);line-height:1.2;color:#5a4433}
+.list span{display:block;font-size:max(13px,calc(var(--u)*1.6));line-height:1.2;color:#5a4433}
 .wide .toc,.wide .list{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*4)}
 
-.cover{inset:-7px -7px -7px 0;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 5%,rgba(255,255,255,.07) 6%,rgba(255,255,255,0) 8%),linear-gradient(135deg,#3b281b,#24170f);box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.cover{inset:-9px -9px -9px 0;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 5%,rgba(255,255,255,.07) 6%,rgba(255,255,255,0) 8%),linear-gradient(135deg,#6b4a33,#452e1f);box-shadow:0 22px 44px rgba(0,0,0,.6)}
 .coverbtn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);width:100%;border:0;background:none;color:var(--cream);cursor:pointer}
 .coverbtn img{width:calc(var(--u)*11);height:auto}
 .coverbtn b{font:400 calc(var(--u)*6.4)/1 "Bebas Neue",sans-serif;letter-spacing:.05em}
@@ -230,5 +230,6 @@ footer img{height:56px;width:auto;margin:0 auto 14px;display:block;opacity:.9}
 .bookbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bookbar svg{display:block;width:22px;height:22px;margin:0 -4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bookpage .ver{position:absolute;left:14px;bottom:calc(2px + env(safe-area-inset-bottom));margin:0;font-size:10px;pointer-events:none}
+@media(max-width:360px){.bookbar{gap:6px;padding-left:6px;padding-right:6px}.bookbar button{min-width:44px;padding:0 11px;font-size:15px}}
 @media(max-height:480px){.bookpage header .wrap{height:48px}.bookpage header img{height:32px}.bookbar{padding:0 12px 4px}.bookbar button{min-height:44px}}
 .wide .list~.foot{display:none}

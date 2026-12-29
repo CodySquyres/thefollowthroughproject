@@ -73,8 +73,10 @@
   const measure = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     spread = w >= 860 && h >= 440 && w > h * 1.1;
-    ph = Math.min(h - 28, 980);
-    pw = spread ? Math.min((w - 72) / 2, ph * .8) : Math.min(w - 34, Math.max(ph * .82, h < 440 ? w : 0));
+    // Small enough to leave desk, cover and the facing page in view, so it reads as a book.
+    if (spread) { ph = Math.min(h * .8, 820, (w - 160) / 2 / .78); pw = ph * .78; }
+    else if (h < 440) { ph = h - 28; pw = w * .78; }
+    else { pw = Math.min(Math.max(w * .76, 264), 600, (h - 48) / 1.42); ph = pw * 1.42; }
     pw = Math.floor(pw); ph = Math.floor(ph);
     const wide = pw > ph * 1.15;
     book.style.width = pw + 'px';
