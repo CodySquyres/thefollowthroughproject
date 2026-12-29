@@ -24,6 +24,14 @@ header img{height:36px;width:auto;display:block}
 .tag{font-size:clamp(20px,4.6vw,27px);line-height:1.35;max-width:640px;margin:0 auto 32px;color:var(--ink)}
 .tag b{display:block;color:var(--cream);font-weight:600}
 
+.count{padding:44px 0 40px;background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.count[hidden],.clock[hidden]{display:none}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);max-width:620px;margin:22px auto 0}
+.clock div{padding:14px 4px 12px;border:1px solid var(--line);border-radius:14px;background:#120d09}
+.clock b{display:block;font:400 clamp(42px,12vw,76px)/1 "Bebas Neue",sans-serif;color:var(--cream)}
+.clock small{display:block;font-size:clamp(12px,3.4vw,15px);color:var(--soft)}
+.count p{margin:20px 0 0;font-size:18px;color:var(--cream)}
+.count p span{display:block;font-size:16px;color:var(--soft)}
 section.band{padding:72px 0}
 .brown{background:url(paper.png),linear-gradient(180deg,var(--brown),#1d140d)}
 .lead{font-size:clamp(19px,4vw,23px);line-height:1.45;max-width:760px;margin:20px 0}
