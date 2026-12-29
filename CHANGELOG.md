@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.07
+- Invite letter: homepage button under the signature.
+
 ## v0.06
 - Message wall: pinch to zoom out and back in. Test notes no longer say "Sample".
 
