@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.44
+- Back to a dark site on the brown wood, with Moss, Olive and Clay from Cody's palette and off-white text.
+
 ## v0.43
 - New colors from Cody's palette (Moss, Olive, Clay, Greige, Bone) in place of navy and amber. Header and footer are Moss.
 
