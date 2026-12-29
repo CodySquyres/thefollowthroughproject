@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.19
+- The weekly table keeps each part under its own hour, with no repeated or empty boxes.
+
 ## v0.18
 - The wall is named "Encouragement" in the menu and header.
 - The invite is unlisted: nothing on the site links to it, and it stays out of search results.

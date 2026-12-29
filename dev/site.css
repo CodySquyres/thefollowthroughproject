@@ -30,17 +30,22 @@ section.band{padding:72px 0}
 .pill{display:inline-block;margin-top:8px;padding:10px 18px;border:1px solid var(--cream);border-radius:999px;color:var(--cream);font-weight:600}
 
 .monday{margin:28px 0 36px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.mtime{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.mtime div{padding:18px}
-.mtime .h1{background:var(--earth)}
-.mtime .h2{background:repeating-linear-gradient(135deg,#1c130d 0 12px,#22170f 12px 24px);border-left:1px dashed var(--line)}
-.mtime small{display:block;font-size:14px;color:var(--soft)}
-.mtime .h1 small{color:#e9dcc6}
-.mtime b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--cream)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line)}
-.steps div{background:#0d0a07;padding:16px 18px}
-.steps i{font-style:normal;font-family:"Bebas Neue",sans-serif;font-size:22px;color:var(--cream);display:block}
-.steps span{font-size:15px;color:var(--soft)}
+.part h3{padding:18px;background:var(--earth);font-size:30px;line-height:1.1;color:var(--cream)}
+.part small{display:block;margin-bottom:2px;font:400 14px/1.4 Barlow,sans-serif;letter-spacing:0;color:#e9dcc6}
+.part ul{list-style:none;margin:0;padding:0}
+.part li,.part p{margin:0;padding:16px 18px;font-size:16px;line-height:1.45;color:var(--soft)}
+.part li{border-top:1px solid var(--line)}
+.part ul,.part{background:#0d0a07}
+.part li b{display:block;font:400 22px/1.3 "Bebas Neue",sans-serif;color:var(--cream)}
+.deeper{border-top:1px dashed var(--line)}
+.deeper h3{background:repeating-linear-gradient(135deg,#1c130d 0 12px,#22170f 12px 24px)}
+.deeper p{border-top:1px solid var(--line)}
+/* On a phone the two hours stack in the order they happen. */
+@media(min-width:640px){
+  .monday{display:grid;grid-template-columns:3fr 2fr}
+  .deeper{border-top:0;border-left:1px dashed var(--line)}
+  .deeper p{font-size:18px}
+}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .card{background:#120d09;border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{font-size:30px;color:var(--cream);margin-bottom:8px}
