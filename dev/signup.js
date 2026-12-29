@@ -102,7 +102,7 @@
   } else {
     const open = inviteWindow();
     buttons.forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
-    // The Request an invite page opens the form right away.
+    // The Request your invite page opens the form right away.
     if (document.querySelector('[data-open]')) open();
   }
 }
