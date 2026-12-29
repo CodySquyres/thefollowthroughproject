@@ -104,6 +104,11 @@
     glide = requestAnimationFrame(step);
   };
 
+  // The hint fades once there are notes to look at and someone has had time to read it, or starts moving.
+  const hideHint = () => { if (plane.childElementCount) status.classList.add('gone'); };
+  setTimeout(hideHint, 6000);
+  wall.addEventListener('pointerdown', hideHint);
+
   const fingers = new Map();
   let moved = false, trail = [], grip = null;
   // The middle of the fingers, and how far apart they are.
