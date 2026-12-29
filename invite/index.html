@@ -10,7 +10,8 @@
 <meta name="claude:search" content="A digital invitation to The Follow Through Project that opens like an envelope. Visitors swipe or tap a dark brown envelope lying on a dark wood desk in soft warm light, it turns over to show a cream wax seal stamped with a phoenix, opens, and an invite letter slides out and fills the screen describing a cooperative group that meets weekly on Mondays, holds coworking sessions, and runs in seasons. Dark desk and black background, white paper letter with teal and coral accents. Similar to an e-vite or a landing page for a community launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/signup.css">
 <style>
 :root{color-scheme:light dark;--bg:#000;--glow:#141414;--paper:#fdfcf9;--paper2:#f1ede6;--paper3:#e6e0d6;--ink:#1c2b2a;--soft:#4d5e5c;--coral:#ff6a45;--seal:#d63a1f;--teal:#11504d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -177,9 +178,6 @@ h2{font:700 20px/1.2 Outfit,sans-serif;margin:34px 0 14px;color:var(--ink)}
 
 <script>
 {
-  // Paste the sign-up form link here once it exists. While empty, the button reads "Sign-ups open soon".
-  const FORM_URL = "";
-
   const $ = id => document.getElementById(id);
   const root = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,17 +192,6 @@ h2{font:700 20px/1.2 Outfit,sans-serif;margin:34px 0 14px;color:var(--ink)}
     $('hey').textContent = name ? 'Hey ' + name + ',' : 'Hey friend,';
     $('phoenix').hidden = !phoenix;
   };
-
-  const join = $('join');
-  if (FORM_URL) {
-    join.href = FORM_URL; join.target = '_blank'; join.rel = 'noopener';
-    $('joinNote').textContent = 'It only takes a minute.';
-  } else {
-    join.textContent = 'Sign-ups open soon';
-    join.setAttribute('aria-disabled', 'true');
-    join.addEventListener('click', e => e.preventDefault());
-    $('joinNote').textContent = 'Keep an eye out. The invite request form is on its way.';
-  }
 
   let step = 0, timers = [], swiped = false, down = false, sx = 0, sy = 0;
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -278,5 +265,6 @@ h2{font:700 20px/1.2 Outfit,sans-serif;margin:34px 0 14px;color:var(--ink)}
   readHash();
 }
 </script>
+<script src="/signup.js"></script>
 </body>
 </html>
