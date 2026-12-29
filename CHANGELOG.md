@@ -4,6 +4,9 @@
 - **Tester** (thefollowthroughproject.com/test/): a copy of dev, updated when Cody says "push to tester".
 - **Live** (thefollowthroughproject.com): a copy of tester, updated when Cody says "push to live".
 
+## v0.09
+- Easier to read handwriting (Patrick Hand) on the wall, letters and invite.
+
 ## v0.08
 - Message wall opens zoomed out, so more notes show at first.
 
