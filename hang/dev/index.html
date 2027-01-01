@@ -7,78 +7,76 @@
 <title>Make It Happen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#181311);--ink:light-dark(#1d1a17,#f6efe9);--soft:light-dark(#6b625b,#b9ada4);
---band:light-dark(#ff6b3d,#d9532b);--bandink:#1d1a17;--card:light-dark(#fff4ec,#251d1a);--line:light-dark(#f1ddcf,#3a2e29);
---pick:#ffd23f;--pickink:#1d1a17;--open:light-dark(#ffe1d4,#4a2c22);--openink:light-dark(#9a3412,#ffb59b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#2a231d;--deep:#1c1814;--earth:#43382c;--card:#3a3028;--terracotta:#8f6a42;--sand:#aba290;--limestone:#ebe7df;--ink:#ececec;--soft:#cfc8bd;--line:rgba(171,162,144,.32)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Bebas Neue",Barlow,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.02;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
-header{background:var(--band);color:var(--bandink);padding:28px 18px 64px;position:relative;overflow:hidden}
+:focus-visible{outline:3px solid var(--limestone);outline-offset:2px}
+header{background:linear-gradient(rgba(10,8,4,.5),rgba(10,8,4,.62)),url(/desk.jpg) center top/1400px auto,var(--earth);color:var(--ink);padding:28px 18px 64px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .wrap{max-width:560px;margin:0 auto}
 header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}
-header h1{font-size:clamp(32px,8vw,46px);font-weight:800}
-.brand{font:700 14px Outfit,Inter,sans-serif;margin:0 0 10px;opacity:.8}
-header p{margin:8px 0 0;font-size:17px;max-width:30ch}
+header h1{font-size:clamp(40px,10vw,58px);color:var(--limestone)}
+.brand{font:700 14px Barlow,sans-serif;letter-spacing:.04em;margin:0 0 8px;color:var(--sand)}
+header p{margin:8px 0 0;font-size:17px;max-width:30ch;color:var(--ink)}
 header svg{flex:none;width:96px;height:96px}
 main{padding:0 16px 48px;margin-top:-44px;position:relative}
-.card{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgb(0 0 0/.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 10px 28px rgb(0 0 0/.35)}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mhead h2{font-size:22px;font-weight:700}
-.nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;line-height:1}
+.mhead h2{font-size:30px;color:var(--limestone)}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);background:var(--earth);color:var(--limestone);font-size:22px;line-height:1}
 .nav:disabled{opacity:.3;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.dow{font-size:13px;color:var(--soft);font-weight:600;padding-bottom:4px}
-.day{aspect-ratio:1;border:0;border-radius:14px;background:none;font-weight:500;font-size:16px;position:relative;color:var(--soft)}
-.day[disabled]{cursor:default;opacity:.45}
-.day.open{background:var(--open);color:var(--openink);font-weight:700}
-.day.sel{background:var(--ink);color:var(--bg)}
-.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--pick);box-shadow:0 0 0 1.5px var(--pickink)}
-.hint{color:var(--soft);font-size:15px;margin:12px 0 0}
+.dow{font-size:13px;color:var(--sand);font-weight:700;padding-bottom:4px}
+.day{aspect-ratio:1;border:0;border-radius:12px;background:none;font-weight:600;font-size:17px;position:relative;color:var(--soft)}
+.day[disabled]{cursor:default;opacity:.35}
+.day.open{background:var(--earth);color:var(--limestone);box-shadow:inset 0 0 0 1px var(--sand)}
+.day.sel{background:var(--limestone);color:var(--deep)}
+.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--terracotta);box-shadow:0 0 0 1.5px var(--limestone)}
+.hint{color:var(--soft);font-size:16px;margin:12px 0 0}
 .slots{display:grid;gap:8px;margin-top:14px}
-.slots h3{margin:0;font-size:17px;font-family:Outfit,Inter,sans-serif}
-.slot{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;font-weight:600}
-.slot .tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line)}
-.slot.on{background:var(--pick);color:var(--pickink);border-color:var(--pickink)}
-.slot.on .tag{background:var(--pickink);color:var(--pick);border-color:var(--pickink)}
-.picks h2{font-size:22px;margin-bottom:4px}
+.slots h3{margin:0;font:400 24px "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--limestone)}
+.slot{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--earth);color:var(--ink);text-align:left;font-weight:600}
+.slot .tag{font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--deep);color:var(--limestone);border:1px solid var(--line)}
+.slot.on{background:var(--terracotta);color:var(--limestone);border-color:var(--sand)}
+.slot.on .tag{background:var(--limestone);color:var(--deep);border-color:var(--limestone)}
+.picks h2{font-size:30px;margin-bottom:4px;color:var(--limestone)}
 .picks ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.picks li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
-.picks li:first-child{background:var(--pick);color:var(--pickink);border-color:var(--pickink)}
-.picks .n{font-size:12px;font-weight:700;text-transform:none;display:block;opacity:.75}
+.picks li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--earth);border:1px solid var(--line)}
+.picks li:first-child{background:var(--terracotta);border-color:var(--sand);color:var(--limestone)}
+.picks .n{font-size:13px;font-weight:700;display:block;color:var(--sand)}
+.picks li:first-child .n{color:var(--limestone);opacity:.85}
 .picks .w{flex:1;font-weight:600;line-height:1.3}
-.picks li button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid currentColor;background:transparent;font-size:13px;font-weight:600;padding:0 10px}
+.picks li button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid currentColor;background:transparent;font-size:14px;font-weight:700;padding:0 10px}
 .empty{color:var(--soft);margin:8px 0 0}
-label{display:block;font-weight:600;margin:14px 0 6px}
-input,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+label{display:block;font-weight:700;margin:14px 0 6px;color:var(--limestone)}
+input,textarea{width:100%;font-size:17px;padding:12px 14px;border-radius:10px;border:1px solid rgba(171,162,144,.55);background:var(--deep);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#9a9184}
 textarea{min-height:88px;resize:vertical}
-.send{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:16px;background:var(--band);color:var(--bandink);font-family:Outfit,Inter,sans-serif;font-size:20px;font-weight:700}
-.send:disabled{opacity:.5;cursor:default}
-.err{color:light-dark(#b42318,#ff8a80);font-weight:600;margin:10px 0 0;min-height:1em}
+.send{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:var(--terracotta);color:var(--limestone);box-shadow:inset 0 0 0 1px var(--sand);font:700 19px Barlow,sans-serif}
+.send:disabled{opacity:.45;cursor:default}
+.err{color:#f2a58a;font-weight:700;margin:10px 0 0;min-height:1em}
 .done{text-align:center;padding:36px 18px}
-.done .big{font-size:34px;font-weight:800;margin-bottom:10px}
+.done .big{font-size:46px;margin-bottom:10px;color:var(--limestone)}
 .done ol{text-align:left;max-width:360px;margin:16px auto 0;padding-left:22px}
-dialog{border:0;padding:0;border-radius:24px 24px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:88vh}
-dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog{border:0;padding:0;border-radius:22px 22px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:88vh;border-top:1px solid var(--line)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
 .sheet{padding:22px 18px 24px;overflow-y:auto}
-.sheet h2{font-size:26px;font-weight:800}
+.sheet h2{font-size:36px;color:var(--limestone)}
 .sheet .sub{color:var(--soft);margin:6px 0 0}
-.sheet h3{font:700 16px Outfit,Inter,sans-serif;margin:18px 0 8px}
+.sheet h3{font:400 22px "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;margin:18px 0 8px;color:var(--sand)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;gap:8px;align-items:center}
-.chip .c{font-size:13px;color:var(--soft);font-weight:600}
-.chip.on{background:var(--pick);color:var(--pickink);border-color:var(--pickink)}
-.chip.on .c{color:var(--pickink)}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--earth);color:var(--ink);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.chip .c{font-size:14px;color:var(--sand);font-weight:700}
+.chip.on{background:var(--terracotta);color:var(--limestone);border-color:var(--sand)}
+.chip.on .c{color:var(--limestone)}
 .skip{width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--soft);font-weight:600;text-decoration:underline}
-.preview{font-size:13px;color:var(--soft);text-align:center;margin:0 0 12px}
-.ver{font-size:13px;color:var(--soft);text-align:center;margin:24px 0 0}
-@media(prefers-reduced-motion:no-preference){.slot,.day,.picks li{transition:background .15s,transform .15s}.slot:active,.day:active{transform:scale(.97)}}
+.preview{font-size:14px;color:var(--soft);text-align:center;margin:0 0 12px}
+.ver{font-size:13px;color:var(--sand);text-align:center;margin:24px 0 0}
+@media(prefers-reduced-motion:no-preference){.slot,.day,.picks li,.chip{transition:background .15s,transform .15s}.slot:active,.day:active{transform:scale(.97)}}
 </style>
 </head>
 <body>
@@ -90,12 +88,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
       <p>Pick the times that work for you. Your first pick is your favorite, the rest are backups.</p>
     </div>
     <svg viewBox="0 0 96 96" aria-hidden="true">
-      <path d="M30 26c0-6 6-6 6-12M40 26c0-6 6-6 6-12M56 30c0-6 6-6 6-12M66 30c0-6 6-6 6-12" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-      <rect x="20" y="34" width="34" height="40" rx="8" fill="#fff" stroke="#1d1a17" stroke-width="3.5"/>
-      <path d="M54 44h4a8 8 0 0 1 0 16h-4" fill="none" stroke="#1d1a17" stroke-width="3.5"/>
-      <rect x="48" y="40" width="30" height="36" rx="8" fill="#ffd23f" stroke="#1d1a17" stroke-width="3.5"/>
-      <path d="M78 49h3a7 7 0 0 1 0 14h-3" fill="none" stroke="#1d1a17" stroke-width="3.5"/>
-      <path d="M12 82h72" stroke="#1d1a17" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M30 26c0-6 6-6 6-12M40 26c0-6 6-6 6-12M56 30c0-6 6-6 6-12M66 30c0-6 6-6 6-12" fill="none" stroke="#ebe7df" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <rect x="20" y="34" width="34" height="40" rx="8" fill="#ebe7df" stroke="#1c1814" stroke-width="3.5"/>
+      <path d="M54 44h4a8 8 0 0 1 0 16h-4" fill="none" stroke="#ebe7df" stroke-width="3.5"/>
+      <rect x="48" y="40" width="30" height="36" rx="8" fill="#8f6a42" stroke="#1c1814" stroke-width="3.5"/>
+      <path d="M78 49h3a7 7 0 0 1 0 14h-3" fill="none" stroke="#ebe7df" stroke-width="3.5"/>
+      <path d="M12 82h72" stroke="#ebe7df" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
   </div>
 </header>
@@ -122,7 +120,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
         <ol id="list"></ol>
         <label for="name">Your name</label>
         <input id="name" name="name" autocomplete="given-name" maxlength="80">
-        <label for="note">Anything to add? <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+        <label for="note">Anything to add? <span style="font-weight:400;color:var(--sand)">(optional)</span></label>
         <textarea id="note" name="note" maxlength="500" placeholder="An idea for what to do, or if none of these work"></textarea>
         <button class="send" id="send" type="submit" disabled>Next</button>
         <p class="err" id="err" role="alert"></p>
@@ -151,7 +149,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
       </div>
     </section>
 
-    <p class="ver">Dev v0.02</p>
+    <p class="ver">Dev v0.03</p>
   </div>
 </main>
 
