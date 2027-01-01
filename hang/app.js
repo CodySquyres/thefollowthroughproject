@@ -52,7 +52,6 @@
       { id: 'tacos', idea: 'Taco spot', cost: '$' },
       { id: 'movie', idea: 'Movie night', cost: '$$' }
     ];
-    if (linkName.toLowerCase() === 'dean') all.unshift({ id: 'golf', idea: 'Hit the driving range', cost: '$$', mine: true });
     return all;
   }
 
