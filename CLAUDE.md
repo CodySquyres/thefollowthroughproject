@@ -11,3 +11,10 @@
 - Use relative paths, so the same files work in every build.
 - `backend/signup-sheet.gs` is pasted into Google Apps Script by hand; pushing it does not deploy it.
 - End reports with three lines: `Live: vX`, `Tester: vY`, `Dev: vZ`.
+
+## /hang/ (Make It Happen, working name)
+- Cody's unlisted hangout picker: he texts a friend thefollowthroughproject.com/hang/#name, the friend picks a first choice plus backups from his open times, then optional "things I'm down to do" ideas. Never link it from the site; it stays `noindex, nofollow`. It's separate from the FTP site's own versions.
+- Builds: live `hang/`, tester `hang/test/`, dev `hang/dev/`. Change only `hang/dev/`, `python3 tools/hang-release.py bump` once per push, `tester`/`live` only when Cody says so. Each build keeps its own `times.json`.
+- `times.json` holds open times (`date` YYYY-MM-DD, `start`/`end` 24h, optional `for`: first names) and ideas (`idea`, `cost` $/$$/$$$, optional `for`). `"sample": true` shows sample times with a note. Only times Cody approved go in it.
+- `backend/hangout-sheet.gs` is the Google Sheet version (not deployed). Until `SHEET_URL` in `app.js` is set, friends copy their picks and text them to Cody.
+- The page must never say Claude. Keep the script in `app.js` (the CSP in `_headers` blocks inline scripts).

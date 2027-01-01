@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEV, TEST = ROOT / 'dev', ROOT / 'test'
-KEEP = {'.git', '.gitignore', 'dev', 'test', 'dist', 'backend', 'tools', '_headers', 'CNAME', 'CHANGELOG.md', 'CLAUDE.md'}
+KEEP = {'.git', '.gitignore', 'dev', 'test', 'dist', 'backend', 'tools', 'hang', '_headers', 'CNAME', 'CHANGELOG.md', 'CLAUDE.md'}
 # Dev shows its version at the bottom of each page. Tester and live only carry it as a comment in the page source.
 VER = re.compile(r'(?:<p class="ver">Dev|<!-- version) v(\d+\.\d\d)(?:</p>| -->)')
 # Everything the landing page and the invite use from the main folder.

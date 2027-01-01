@@ -16,3 +16,7 @@
 
 /invite/*
   X-Robots-Tag: noindex, nofollow
+
+/hang/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
