@@ -42,9 +42,10 @@ main{padding:0 16px 48px;margin-top:-44px;position:relative}
 .day.open span::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sand)}
 .day.open:hover span{background:var(--earth)}
 .day.has span::after{width:6px;height:6px;margin-left:-3px;bottom:3px;background:var(--terracotta);box-shadow:0 0 0 1.5px var(--limestone)}
-.day.sel span{background:var(--terracotta);color:var(--limestone)}
+.day.sel span,.day.sel:hover span{background:var(--terracotta);color:var(--limestone)}
 .day.sel span::after{background:var(--limestone);box-shadow:none}
 .hint{color:var(--soft);font-size:16px;margin:12px 0 0}
+.slots:empty{display:none}
 .slots{margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}
 .slots h3{margin:10px 0 4px;font:400 24px "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--limestone)}
 .slot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;font-size:17px}
