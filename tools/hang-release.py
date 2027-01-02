@@ -6,7 +6,6 @@ python3 tools/hang-release.py tester   copy hang/dev/ to hang/test/   (only when
 python3 tools/hang-release.py live     copy hang/test/ to hang/   (only when Cody says so)
 
 Each build keeps its own times.json (open times, ideas and the "sheet" address), so live's settings are never overwritten.
-The approvals page is approve/ inside each build.
 """
 import re, shutil, sys
 from pathlib import Path
