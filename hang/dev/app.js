@@ -88,19 +88,20 @@
 
   function render() {
     const [y, m] = state.month.split('-').map(Number);
-    $('month').textContent = `${MONTHS[m - 1]} ${y}`;
+    $('month').innerHTML = `${MONTHS[m - 1]} <small>${y}</small>`;
     const months = [...new Set(windows.map(w => w.date.slice(0, 7)))];
     $('prev').disabled = state.month <= months[0];
     $('next').disabled = state.month >= months[months.length - 1];
 
     const first = new Date(y, m - 1, 1), count = new Date(y, m, 0).getDate();
     const picked = new Set(state.picks.map(p => p.split('|')[0]));
-    let cells = DAYS.map(d => `<div class="dow">${d[0]}</div>`).join('');
+    const todayKey = iso(new Date());
+    let cells = DAYS.map(d => `<div class="dow">${d}</div>`).join('');
     cells += '<div></div>'.repeat(first.getDay());
     for (let d = 1; d <= count; d++) {
       const key = `${state.month}-${pad(d)}`, open = !!byDay[key];
-      const cls = ['day', open && 'open', key === state.day && 'sel', picked.has(key) && 'has'].filter(Boolean).join(' ');
-      cells += `<button type="button" class="${cls}" data-day="${key}" ${open ? '' : 'disabled'} aria-label="${esc(dayLabel(key))}${open ? ', open' : ''}">${d}</button>`;
+      const cls = ['day', open && 'open', key === state.day && 'sel', picked.has(key) && 'has', key === todayKey && 'today'].filter(Boolean).join(' ');
+      cells += `<button type="button" class="${cls}" data-day="${key}" ${open ? '' : 'disabled'} aria-label="${esc(dayLabel(key))}${open ? ', open' : ''}"><span>${d}</span></button>`;
     }
     $('grid').innerHTML = cells;
 
@@ -109,8 +110,8 @@
     $('hint').hidden = !!list;
     $('slots').innerHTML = list ? `<h3>${esc(dayLabel(state.day))}</h3>` + list.map(w => {
       const id = idOf(w), n = state.picks.indexOf(id);
-      const tag = n < 0 ? 'Add' : n === 0 ? 'First choice' : `Backup ${n}`;
-      return `<button type="button" class="slot${n < 0 ? '' : ' on'}" data-id="${esc(id)}" aria-pressed="${n >= 0}"><span>${esc(range(w))}</span><span class="tag">${tag}</span></button>`;
+      const tag = n === 0 ? 'First choice' : `Backup ${n}`;
+      return `<button type="button" class="slot${n < 0 ? '' : ' on'}" data-id="${esc(id)}" aria-pressed="${n >= 0}"><span>${esc(range(w))}</span><span class="tag">${n < 0 ? '' : tag}<i aria-hidden="true">${n < 0 ? '+' : '&#10003;'}</i></span></button>`;
     }).join('') : '';
 
     $('empty').hidden = state.picks.length > 0;
@@ -245,7 +246,7 @@
     if (!SHEET_URL) {
       let data = null;
       try { data = await (await fetch('times.json', { cache: 'no-store' })).json(); } catch {}
-      if (!data || data.sample) { sample = true; $('previewNote').hidden = false; ideas = sampleIdeas(); return load(sampleTimes()); }
+      if (!data || data.sample) { sample = true; ideas = sampleIdeas(); return load(sampleTimes()); }
       const { w, i } = fromFile(data);
       ideas = i;
       return load(w);
@@ -261,6 +262,17 @@
       $('hint').textContent = "Couldn't load open times. Please refresh, or just text Cody.";
     }
   }
+
+  // Secret dev menu: tap the mug 5 times. Mobile view shows the page at phone width (remembered on this device).
+  let taps = 0, tapTimer;
+  const setPhone = on => { document.documentElement.classList.toggle('phone', on); $('phoneView').checked = on; try { localStorage.setItem('mih-phone', on ? '1' : ''); } catch {} };
+  try { if (localStorage.getItem('mih-phone')) setPhone(true); } catch {}
+  $('mug').addEventListener('click', () => {
+    taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 5) { taps = 0; $('devmenu').hidden = false; }
+  });
+  $('phoneView').addEventListener('change', e => setPhone(e.target.checked));
+  $('devClose').addEventListener('click', () => { $('devmenu').hidden = true; });
 
   start();
 }

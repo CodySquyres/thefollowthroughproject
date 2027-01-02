@@ -24,25 +24,35 @@ header h1{font-size:clamp(40px,10vw,58px);color:var(--limestone)}
 header p{margin:8px 0 0;font-size:17px;max-width:30ch;color:var(--ink)}
 header svg{flex:none;width:96px;height:96px}
 main{padding:0 16px 48px;margin-top:-44px;position:relative}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 10px 28px rgb(0 0 0/.35)}
-.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mhead h2{font-size:30px;color:var(--limestone)}
-.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);background:var(--earth);color:var(--limestone);font-size:22px;line-height:1}
-.nav:disabled{opacity:.3;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.dow{font-size:13px;color:var(--sand);font-weight:700;padding-bottom:4px}
-.day{aspect-ratio:1;border:0;border-radius:12px;background:none;font-weight:600;font-size:17px;position:relative;color:var(--soft)}
-.day[disabled]{cursor:default;opacity:.35}
-.day.open{background:var(--earth);color:var(--limestone);box-shadow:inset 0 0 0 1px var(--sand)}
-.day.sel{background:var(--limestone);color:var(--deep)}
-.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--terracotta);box-shadow:0 0 0 1.5px var(--limestone)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px;box-shadow:0 12px 32px rgb(0 0 0/.3)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.mhead h2{font-size:32px;color:var(--limestone);display:flex;align-items:baseline;gap:8px}
+.mhead h2 small{font:600 15px Barlow,sans-serif;color:var(--sand);letter-spacing:0}
+.nav{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--sand);display:grid;place-items:center}
+.nav svg{width:20px;height:20px}
+.nav:hover:not(:disabled){background:var(--earth);color:var(--limestone)}
+.nav:disabled{opacity:.25;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center}
+.dow{font-size:12px;color:var(--sand);font-weight:600;padding-bottom:8px}
+.day{height:46px;border:0;background:none;font:600 17px Barlow,sans-serif;position:relative;color:#7d7368;display:flex;align-items:center;justify-content:center;padding:0}
+.day span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative}
+.day[disabled]{cursor:default}
+.day.today span{box-shadow:inset 0 0 0 1px #7d7368}
+.day.open{color:var(--limestone)}
+.day.open span::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sand)}
+.day.open:hover span{background:var(--earth)}
+.day.has span::after{width:6px;height:6px;margin-left:-3px;bottom:3px;background:var(--terracotta);box-shadow:0 0 0 1.5px var(--limestone)}
+.day.sel span{background:var(--terracotta);color:var(--limestone)}
+.day.sel span::after{background:var(--limestone);box-shadow:none}
 .hint{color:var(--soft);font-size:16px;margin:12px 0 0}
-.slots{display:grid;gap:8px;margin-top:14px}
-.slots h3{margin:0;font:400 24px "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--limestone)}
-.slot{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--earth);color:var(--ink);text-align:left;font-weight:600}
-.slot .tag{font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--deep);color:var(--limestone);border:1px solid var(--line)}
-.slot.on{background:var(--terracotta);color:var(--limestone);border-color:var(--sand)}
-.slot.on .tag{background:var(--limestone);color:var(--deep);border-color:var(--limestone)}
+.slots{margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}
+.slots h3{margin:10px 0 4px;font:400 24px "Bebas Neue",Barlow,sans-serif;letter-spacing:.02em;color:var(--limestone)}
+.slot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;font-size:17px}
+.slot:last-child{border-bottom:0}
+.slot .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--sand)}
+.slot .tag i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1;color:var(--limestone)}
+.slot.on .tag{color:var(--limestone)}
+.slot.on .tag i{background:var(--terracotta);border-color:var(--terracotta);font-size:15px}
 .picks h2{font-size:30px;margin-bottom:4px;color:var(--limestone)}
 .picks ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .picks li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--earth);border:1px solid var(--line)}
@@ -74,20 +84,33 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 .chip.on{background:var(--terracotta);color:var(--limestone);border-color:var(--sand)}
 .chip.on .c{color:var(--limestone)}
 .skip{width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--soft);font-weight:600;text-decoration:underline}
-.preview{font-size:14px;color:var(--soft);text-align:center;margin:0 0 12px}
+#mug{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.devmenu{position:fixed;top:12px;left:12px;z-index:50;background:var(--deep);border:1px solid var(--sand);border-radius:14px;padding:12px 14px;display:grid;gap:8px;min-width:180px;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+.devmenu[hidden]{display:none}
+.devmenu p{margin:0;font:400 20px "Bebas Neue",Barlow,sans-serif;letter-spacing:.03em;color:var(--sand)}
+.devmenu .tog{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;font-weight:600}
+.devmenu .tog input{width:22px;height:22px;accent-color:#8f6a42}
+.devmenu button{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--earth);color:var(--limestone);font-weight:600}
+html.phone{background:#0f0d0b}
+html.phone body{max-width:390px;margin:0 auto;min-height:100vh;border-inline:1px solid var(--line);box-shadow:0 0 60px rgb(0 0 0/.6)}
 .ver{font-size:13px;color:var(--sand);text-align:center;margin:24px 0 0}
 @media(prefers-reduced-motion:no-preference){.slot,.day,.picks li,.chip{transition:background .15s,transform .15s}.slot:active,.day:active{transform:scale(.97)}}
 </style>
 </head>
 <body>
+<div class="devmenu" id="devmenu" hidden>
+  <p>Dev menu</p>
+  <label class="tog"><input type="checkbox" id="phoneView"> Mobile view</label>
+  <button type="button" id="devClose">Close</button>
+</div>
 <header>
   <div class="wrap">
     <div>
       <p class="brand" style="margin-top:0">Make It Happen</p>
       <h1 id="hi">Hey! Let's hang.</h1>
-      <p>Pick the times that work for you. Your first pick is your favorite, the rest are backups.</p>
+      <p>Here's my availability. Pick a day and time that works best, or pick a few.</p>
     </div>
-    <svg viewBox="0 0 96 96" aria-hidden="true">
+    <svg viewBox="0 0 96 96" id="mug" aria-hidden="true">
       <path d="M30 26c0-6 6-6 6-12M40 26c0-6 6-6 6-12M56 30c0-6 6-6 6-12M66 30c0-6 6-6 6-12" fill="none" stroke="#ebe7df" stroke-width="3" stroke-linecap="round" opacity=".7"/>
       <rect x="20" y="34" width="34" height="40" rx="8" fill="#ebe7df" stroke="#1c1814" stroke-width="3.5"/>
       <path d="M54 44h4a8 8 0 0 1 0 16h-4" fill="none" stroke="#ebe7df" stroke-width="3.5"/>
@@ -100,14 +123,13 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 
 <main>
   <div class="wrap">
-    <p class="preview" id="previewNote" hidden>Cody is still setting this up, so these are sample times for now.</p>
 
     <section id="pickArea">
       <div class="card">
         <div class="mhead">
-          <button class="nav" id="prev" type="button" aria-label="Previous month">&#8249;</button>
+          <button class="nav" id="prev" type="button" aria-label="Previous month"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
           <h2 id="month" aria-live="polite">&nbsp;</h2>
-          <button class="nav" id="next" type="button" aria-label="Next month">&#8250;</button>
+          <button class="nav" id="next" type="button" aria-label="Next month"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
         </div>
         <div class="grid" id="grid"></div>
         <p class="hint" id="hint">Loading open times...</p>
@@ -149,7 +171,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
       </div>
     </section>
 
-    <p class="ver">Dev v0.04</p>
+    <p class="ver">Dev v0.05</p>
   </div>
 </main>
 
