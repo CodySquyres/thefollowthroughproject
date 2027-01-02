@@ -5,7 +5,8 @@ python3 tools/hang-release.py bump     next dev version (once per push that chan
 python3 tools/hang-release.py tester   copy hang/dev/ to hang/test/   (only when Cody says so)
 python3 tools/hang-release.py live     copy hang/test/ to hang/   (only when Cody says so)
 
-Each build keeps its own times.json (open times and ideas), so live's real times are never overwritten.
+Each build keeps its own times.json (open times, ideas and the "sheet" address), so live's settings are never overwritten.
+The approvals page is approve/ inside each build.
 """
 import re, shutil, sys
 from pathlib import Path
@@ -30,9 +31,14 @@ def copy(source, target):
         if old.name not in KEEP:
             shutil.rmtree(old) if old.is_dir() else old.unlink()
     for item in source.iterdir():
-        if item.name not in KEEP or not (target / item.name).exists():
-            if item.is_file():
-                shutil.copy(item, target / item.name)
+        if item.name in ('dev', 'test'):
+            continue
+        if item.name in KEEP and (target / item.name).exists():
+            continue
+        if item.is_dir():
+            shutil.copytree(item, target / item.name)
+        else:
+            shutil.copy(item, target / item.name)
     stamp(target, version(source))
 
 step = sys.argv[1] if len(sys.argv) > 1 else ''

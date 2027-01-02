@@ -142,6 +142,8 @@ html.phone body{max-width:390px;margin:0 auto;min-height:100vh;border-inline:1px
         <ol id="list"></ol>
         <label for="name">Your name</label>
         <input id="name" name="name" autocomplete="given-name" maxlength="80">
+        <label for="email">Your email <span style="font-weight:400;color:var(--sand)">(optional, for a calendar invite)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
         <label for="note">Anything to add? <span style="font-weight:400;color:var(--sand)">(optional)</span></label>
         <textarea id="note" name="note" maxlength="500" placeholder="An idea for what to do, or if none of these work"></textarea>
         <button class="send" id="send" type="submit" disabled>Next</button>
@@ -171,7 +173,7 @@ html.phone body{max-width:390px;margin:0 auto;min-height:100vh;border-inline:1px
       </div>
     </section>
 
-    <p class="ver">Dev v0.06</p>
+    <p class="ver">Dev v0.07</p>
   </div>
 </main>
 

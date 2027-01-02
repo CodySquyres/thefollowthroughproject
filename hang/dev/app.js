@@ -1,7 +1,7 @@
 {
-  // The Google Apps Script web app that holds the open times and saves picks.
-  // Empty = open times and ideas come from times.json, and friends copy their picks to text Cody.
-  const SHEET_URL = '';
+  // The Google Apps Script web app that holds the open times and saves picks is set as "sheet" in times.json.
+  // Without it, open times and ideas come from times.json, and friends copy their picks to text Cody.
+  let SHEET_URL = '';
   const MAX_PICKS = 4;
 
   const $ = id => document.getElementById(id);
@@ -159,6 +159,8 @@
     if (sending) return;
     if (!state.picks.length) return ($('err').textContent = 'Pick at least one time first.');
     if (!$('name').value.trim()) { $('err').textContent = 'Please add your name.'; return $('name').focus(); }
+    const mail = $('email');
+    if (mail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { $('err').textContent = 'Please check your email, or leave it blank.'; return mail.focus(); }
     $('err').textContent = '';
     if (!ideas.length) return send([]);
     renderIdeas();
@@ -178,7 +180,7 @@
 
   async function send(chosen) {
     if (sending) return;
-    const name = $('name').value.trim(), note = $('note').value.trim();
+    const name = $('name').value.trim(), note = $('note').value.trim(), email = $('email').value.trim();
     const names = chosen.map(id => ideas.find(i => i.id === id)).filter(Boolean).map(i => i.idea);
     sending = $('send').disabled = $('sendIdeas').disabled = $('skipIdeas').disabled = true;
     $('sendIdeas').textContent = 'Sending...';
@@ -186,7 +188,7 @@
     try {
       const online = !!SHEET_URL && !sample;
       if (online) {
-        const body = new URLSearchParams({ type: 'pick', name, note, link: linkName, picks: JSON.stringify(state.picks), ideas: JSON.stringify(chosen) });
+        const body = new URLSearchParams({ type: 'pick', name, email, note, link: linkName, picks: JSON.stringify(state.picks), ideas: JSON.stringify(chosen) });
         const answer = await (await fetch(SHEET_URL, { method: 'POST', body, signal: stop.signal })).json();
         if (!answer.ok) throw new Error(answer.reason || 'not saved');
       }
@@ -195,6 +197,7 @@
       $('sentIdeas').hidden = !names.length;
       $('sentIdeas').textContent = names.length ? `Ideas: ${names.join(', ')}` : '';
       if ($('ideas').open) $('ideas').close();
+      $('doneMsg').textContent = email ? "Cody will confirm a time, and you'll get an email with it." : 'Cody will text you to lock in a time.';
       $('doneMsg').hidden = !online;
       $('copyBox').hidden = online;
       copyText = `Hey Cody, it's ${name}. My picks:\n` + state.picks.map((id, i) => `${i ? 'Backup' : 'First choice'}: ${full(win(id))}`).join('\n') +
@@ -206,6 +209,7 @@
       save();
     } catch (err) {
       if ($('ideas').open) $('ideas').close();
+      if (err.message === 'email') { $('err').textContent = 'Please check your email, or leave it blank.'; return; }
       $('err').textContent = err.message === 'taken'
         ? 'One of those times just filled up. Please pick again.'
         : "That didn't go through. Please try again.";
@@ -243,9 +247,10 @@
     if (linkName) $('hi').textContent = `Hey ${linkName}, let's find a time.`;
     $('name').value = state.name || '';
     $('note').value = state.note || '';
+    let data = null;
+    try { data = await (await fetch('times.json', { cache: 'no-store' })).json(); } catch {}
+    if (data && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(data.sheet || '')) SHEET_URL = data.sheet;
     if (!SHEET_URL) {
-      let data = null;
-      try { data = await (await fetch('times.json', { cache: 'no-store' })).json(); } catch {}
       if (!data || data.sample) { sample = true; ideas = sampleIdeas(); return load(sampleTimes()); }
       const { w, i } = fromFile(data);
       ideas = i;
