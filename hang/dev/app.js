@@ -240,7 +240,7 @@
 
   async function start(saved) {
     state = { ...state, ...(saved || {}) };
-    if (linkName) $('hi').textContent = `Hey ${linkName}! Let's hang.`;
+    if (linkName) $('hi').textContent = `Hey ${linkName}, let's find a time.`;
     $('name').value = state.name || '';
     $('note').value = state.note || '';
     if (!SHEET_URL) {
